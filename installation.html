@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Installation Process — SuryaVolt Energy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .player {
+    border-radius: 22px; overflow: hidden; border: 1px solid var(--card-border);
+    background: linear-gradient(180deg, #0b1220, #070c16);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5), var(--shadow-glow);
+  }
+  #stage { width: 100%; display: block; }
+  .player-bar {
+    display: flex; align-items: center; gap: 16px; padding: 14px 20px;
+    background: rgba(255,255,255,0.03); border-top: 1px solid var(--card-border);
+  }
+  .pbtn {
+    width: 46px; height: 46px; border-radius: 50%; border: none; flex-shrink: 0;
+    background: var(--grad-solar); color: #1a1000; font-size: 1.05rem;
+    display: grid; place-items: center; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .pbtn:hover { transform: scale(1.08); box-shadow: 0 0 24px rgba(255,183,3,0.5); }
+  .timeline { flex: 1; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.1); position: relative; cursor: pointer; }
+  .timeline-fill { position: absolute; inset: 0 auto 0 0; width: 0%; border-radius: 999px; background: var(--grad-solar); }
+  .timeline-dot { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px rgba(255,183,3,0.8); left: 0%; }
+  .time-label { font-family: var(--font-head); font-size: 0.85rem; color: var(--text-dim); min-width: 86px; text-align: right; }
+  .phase-title-wrap { padding: 16px 24px 6px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  #phaseTitle { font-family: var(--font-head); font-size: 1.15rem; }
+  #phaseTitle b { color: var(--amber); margin-right: 10px; }
+  #phaseDesc { color: var(--text-dim); font-size: 0.9rem; }
+
+  .phase-cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 30px; }
+  .phase-card {
+    padding: 18px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--card-border);
+    cursor: pointer; transition: all 0.3s; text-align: center;
+  }
+  .phase-card .ico { font-size: 1.5rem; margin-bottom: 8px; }
+  .phase-card h4 { font-size: 0.82rem; letter-spacing: 0.3px; }
+  .phase-card span { font-size: 0.7rem; color: var(--text-dim); font-family: var(--font-head); letter-spacing: 1.5px; }
+  .phase-card.active { border-color: var(--amber); background: rgba(255,183,3,0.1); box-shadow: 0 0 26px rgba(255,183,3,0.2); transform: translateY(-4px); }
+
+  .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 50px; }
+  .timeline-section { margin-top: 30px; }
+  .tl-item { display: grid; grid-template-columns: 120px 1fr; gap: 28px; padding: 26px 0; border-bottom: 1px solid var(--card-border); }
+  .tl-day { font-family: var(--font-head); color: var(--amber); font-weight: 700; }
+  .tl-item h3 { margin-bottom: 8px; font-size: 1.2rem; }
+  .tl-item p { color: var(--text-dim); font-size: 0.95rem; }
+  @media (max-width: 960px) { .phase-cards { grid-template-columns: repeat(3, 1fr); } .detail-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 680px) {
+    .phase-cards { grid-template-columns: repeat(2, 1fr); }
+    .tl-item { grid-template-columns: 1fr; gap: 6px; }
+    .player-bar { padding: 10px 12px; gap: 10px; }
+    .pbtn { width: 40px; height: 40px; font-size: 0.9rem; }
+    .time-label { min-width: 0; font-size: 0.75rem; }
+    .phase-title-wrap { padding: 12px 16px 4px; }
+    #phaseTitle { font-size: 0.98rem; }
+    #phaseDesc { font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+<div class="grid-overlay"></div>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><span class="sun-mark">☀</span>Surya<em>Volt</em></a>
+    <button class="hamburger" aria-label="Menu">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="installation.html" class="active">Installation</a></li>
+      <li><a href="technology.html">Technology</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="roi.html">ROI Calculator</a></li>
+      <li><a href="contact.html" class="nav-cta">Get Free Quote</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <span class="section-tag">Animated Walkthrough</span>
+    <h1>From Installation to <span style="background: var(--grad-energy); -webkit-background-clip: text; background-clip: text; color: transparent;">Energy Production</span></h1>
+    <p>Press play and watch the complete journey — site survey, mounting, panels, wiring, grid sync, and finally live solar power flowing into your home.</p>
+  </div>
+</header>
+
+<section style="padding-top: 10px;">
+  <div class="container">
+    <div class="player reveal visible">
+      <div class="phase-title-wrap">
+        <div id="phaseTitle"><b>PHASE 1</b>Site Survey & 3D Design</div>
+        <div id="phaseDesc">Engineers scan your roof and simulate a year of sunlight.</div>
+      </div>
+      <canvas id="stage" width="1280" height="620"></canvas>
+      <div class="player-bar">
+        <button class="pbtn" id="playBtn" aria-label="Play/Pause">▶</button>
+        <button class="pbtn" id="replayBtn" aria-label="Replay" style="background: rgba(255,255,255,0.1); color: var(--text);">↺</button>
+        <div class="timeline" id="timeline">
+          <div class="timeline-fill" id="tlFill"></div>
+          <div class="timeline-dot" id="tlDot"></div>
+        </div>
+        <div class="time-label" id="timeLabel">0:00 / 0:36</div>
+      </div>
+    </div>
+
+    <div class="phase-cards" id="phaseCards">
+      <div class="phase-card" data-phase="0"><div class="ico">🛰</div><span>PHASE 1</span><h4>Survey & Design</h4></div>
+      <div class="phase-card" data-phase="1"><div class="ico">🔩</div><span>PHASE 2</span><h4>Mounting Structure</h4></div>
+      <div class="phase-card" data-phase="2"><div class="ico">🔲</div><span>PHASE 3</span><h4>Panel Installation</h4></div>
+      <div class="phase-card" data-phase="3"><div class="ico">⚡</div><span>PHASE 4</span><h4>Inverter & Wiring</h4></div>
+      <div class="phase-card" data-phase="4"><div class="ico">🔌</div><span>PHASE 5</span><h4>Grid Sync & Meter</h4></div>
+      <div class="phase-card" data-phase="5"><div class="ico">🏡</div><span>PHASE 6</span><h4>Energy Production</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Install types ============ -->
+<section style="padding-bottom: 0;">
+  <div class="container">
+    <div class="grid-2">
+      <div class="card reveal"><div class="card-icon">🏠</div><h3>Household Rooftop Installation</h3><p>On-grid systems on RCC or sheet roofs, completed in ~7 days. Includes net-metering, PM Surya Ghar subsidy filing and a 47-point safety audit. Zero drilling leaks — chemical anchors with EPDM waterproofing.</p><a href="products.html" style="color: var(--amber); font-size: 0.9rem; font-weight: 600;">View household packages →</a></div>
+      <div class="card reveal reveal-d1"><div class="card-icon">🌾</div><h3>Farmhouse & Off-Grid Installation</h3><p>Hybrid systems with battery banks for remote plots, plus PM-KUSUM solar pumps, fencing and street lighting. Our crews handle trenching, elevated structures and earthing even where there's no grid at all.</p><a href="products.html" style="color: var(--amber); font-size: 0.9rem; font-weight: 600;">View farmhouse packages →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Detailed timeline ============ -->
+<section>
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag">Day by Day</span>
+      <h2 class="section-title">Your 7-Day Installation <span class="grad">Timeline</span></h2>
+    </div>
+    <div class="timeline-section">
+      <div class="tl-item reveal"><div class="tl-day">DAY 0</div><div><h3>Free Site Survey & Proposal</h3><p>Our engineer visits your site, measures the roof, checks shading with a solar pathfinder, studies your electricity bills, and delivers a custom system design with a savings projection within 48 hours.</p></div></div>
+      <div class="tl-item reveal"><div class="tl-day">DAY 1–2</div><div><h3>Approvals & Material Dispatch</h3><p>We file your net-metering application with the DISCOM and your PM Surya Ghar subsidy registration. Panels, inverter and structure are dispatched from our warehouse with batch-level QC certificates.</p></div></div>
+      <div class="tl-item reveal"><div class="tl-day">DAY 3–4</div><div><h3>Mounting Structure Installation</h3><p>Hot-dip galvanised rails are anchored with chemical fasteners and waterproofed. Structures are rated for 150 km/h wind loads and tilted to your latitude for maximum annual yield.</p></div></div>
+      <div class="tl-item reveal"><div class="tl-day">DAY 5</div><div><h3>Panel Mounting & DC Wiring</h3><p>Modules are clamped, aligned and strung. UV-resistant DC cables run through conduits to the inverter location with proper polarity checks and surge protection devices.</p></div></div>
+      <div class="tl-item reveal"><div class="tl-day">DAY 6</div><div><h3>Inverter, Earthing & Safety</h3><p>The inverter is wall-mounted and connected via an AC distribution box. Triple earthing (array, inverter, lightning arrestor) and insulation-resistance tests complete the safety checklist.</p></div></div>
+      <div class="tl-item reveal"><div class="tl-day">DAY 7+</div><div><h3>Net Meter Installation & Switch-On</h3><p>The DISCOM installs your bidirectional net meter. We commission the plant, sync it with the grid, activate your monitoring app — and your roof starts earning from the very first ray.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Photo banner ============ -->
+<section style="padding-top: 0;">
+  <div class="container">
+    <div class="reveal" style="position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--card-border); height: 380px;">
+      <img src="https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=1600&q=75" alt="Technicians installing solar panels on a rooftop" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.display='none'">
+      <div style="position: absolute; inset: auto 0 0 0; padding: 60px 34px 26px; background: linear-gradient(transparent, rgba(4,8,15,0.9));">
+        <h3 style="font-size: 1.4rem;">Certified crews, real rooftops</h3>
+        <p style="color: var(--text-dim); font-size: 0.92rem; max-width: 560px;">Every SuryaVolt installer is trained and certified in-house — harnessed, insured, and audited on every job.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Quality assurance ============ -->
+<section style="background: rgba(255,255,255,0.015); border-block: 1px solid var(--card-border);">
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag">Quality First</span>
+      <h2 class="section-title">Every Install, <span class="grad-e">Certified</span></h2>
+    </div>
+    <div class="detail-grid">
+      <div class="card reveal"><div class="card-icon">🧪</div><h3>47-Point Checklist</h3><p>Torque values, IR tests, string voltages, earthing resistance — every system passes a 47-point commissioning audit before handover.</p></div>
+      <div class="card reveal reveal-d1"><div class="card-icon">📷</div><h3>Documented Handover</h3><p>You receive a full photo report, single-line diagram, warranty certificates and test results in a digital handover kit.</p></div>
+      <div class="card reveal reveal-d2"><div class="card-icon">🔧</div><h3>5-Year Free AMC</h3><p>Bi-annual cleaning, health checks and remote monitoring included free for 5 years — plus lifetime phone support.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2>See This Process on Your Own Roof</h2>
+      <p>Book a free survey and get a custom 3D design of your rooftop system within 48 hours.</p>
+      <a href="contact.html" class="btn btn-solar">Book Free Site Survey</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+      <span>© 2026 SuryaVolt Energy Pvt. Ltd.</span>
+      <span><a href="index.html" style="color: var(--amber);">Home</a> · <a href="products.html" style="color: var(--amber);">Products</a> · <a href="roi.html" style="color: var(--amber);">ROI</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+/* ================================================================
+   Installation → Energy Production : canvas animation "video"
+   6 phases × 6 s = 36 s loopable timeline with scrubbing
+   ================================================================ */
+(function () {
+  const cv = document.getElementById('stage');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const DUR = 36;                 // total seconds
+  const PHASES = [
+    { t: 0,  title: 'PHASE 1', name: 'Site Survey & 3D Design', desc: 'Engineers scan your roof and simulate a year of sunlight.' },
+    { t: 6,  title: 'PHASE 2', name: 'Mounting Structure', desc: 'Galvanised rails are anchored and waterproofed on the roof.' },
+    { t: 12, title: 'PHASE 3', name: 'Panel Installation', desc: 'High-efficiency modules are clamped and aligned on the rails.' },
+    { t: 18, title: 'PHASE 4', name: 'Inverter & Wiring', desc: 'DC strings are wired to the inverter; earthing and safety checks done.' },
+    { t: 24, title: 'PHASE 5', name: 'Grid Sync & Net Meter', desc: 'The bidirectional meter connects your system to the grid.' },
+    { t: 30, title: 'PHASE 6', name: 'Energy Production!', desc: 'Sunlight becomes electricity — your home runs on the sun.' }
+  ];
+
+  let t = 0, playing = false, last = null;
+
+  const ease = p => p < 0 ? 0 : p > 1 ? 1 : 1 - Math.pow(1 - p, 3);
+  const clamp01 = p => Math.max(0, Math.min(1, p));
+  // progress within [a,b] seconds
+  const seg = (a, b) => clamp01((t - a) / (b - a));
+
+  /* ---------- scene constants ---------- */
+  const groundY = 520;
+  const house = { x: 300, w: 380, h: 190 };   // house body left x, width, height
+  house.y = groundY - house.h;                 // 330
+  const roof = {                               // sloped roof (right side faces sun)
+    x1: house.x - 40, y1: house.y,             // left eave
+    x2: house.x + house.w + 40, y2: house.y,   // right eave
+    apexX: house.x + house.w * 0.5, apexY: house.y - 120
+  };
+  // panel slots along right roof slope
+  const slopeStart = { x: roof.apexX + 18, y: roof.apexY + 26 };
+  const slopeEnd = { x: roof.x2 - 26, y: roof.y2 - 8 };
+  const slopeAng = Math.atan2(slopeEnd.y - slopeStart.y, slopeEnd.x - slopeStart.x);
+  const NP = 4; // panels
+  const panelSlots = [];
+  for (let i = 0; i < NP; i++) {
+    const f = 0.08 + i * 0.24;
+    panelSlots.push({
+      x: slopeStart.x + (slopeEnd.x - slopeStart.x) * f,
+      y: slopeStart.y + (slopeEnd.y - slopeStart.y) * f
+    });
+  }
+  const inverter = { x: house.x + house.w + 70, y: groundY - 120, w: 56, h: 84 };
+  const meter = { x: inverter.x + 110, y: groundY - 96, r: 26 };
+  const pole = { x: 1150, y: groundY };
+  const sun = { x: 1080, y: 110, r: 46 };
+
+  /* ---------- helpers ---------- */
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawSky(active) {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#0a1226');
+    g.addColorStop(0.65, '#0d1830');
+    g.addColorStop(1, '#0a1020');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    // stars
+    ctx.fillStyle = 'rgba(255,255,255,0.35)';
+    for (let i = 0; i < 40; i++) {
+      const sx = (i * 137.5) % W, sy = (i * 89.7) % (groundY - 160);
+      ctx.globalAlpha = 0.15 + 0.2 * Math.abs(Math.sin(i * 3 + t * 0.8));
+      ctx.fillRect(sx, sy, 2, 2);
+    }
+    ctx.globalAlpha = 1;
+    // sun
+    const glow = active ? 1 : 0.55;
+    const rad = ctx.createRadialGradient(sun.x, sun.y, 4, sun.x, sun.y, sun.r * 2.6);
+    rad.addColorStop(0, `rgba(255,210,90,${0.95 * glow})`);
+    rad.addColorStop(0.4, `rgba(255,183,3,${0.5 * glow})`);
+    rad.addColorStop(1, 'rgba(255,183,3,0)');
+    ctx.fillStyle = rad;
+    ctx.beginPath(); ctx.arc(sun.x, sun.y, sun.r * 2.6, 0, 7); ctx.fill();
+    ctx.fillStyle = `rgba(255,205,80,${glow})`;
+    ctx.beginPath(); ctx.arc(sun.x, sun.y, sun.r, 0, 7); ctx.fill();
+    // rotating rays
+    ctx.save();
+    ctx.translate(sun.x, sun.y);
+    ctx.rotate(t * 0.15);
+    ctx.strokeStyle = `rgba(255,200,70,${0.5 * glow})`;
+    ctx.lineWidth = 3; ctx.lineCap = 'round';
+    for (let i = 0; i < 10; i++) {
+      ctx.rotate(Math.PI / 5);
+      ctx.beginPath(); ctx.moveTo(sun.r + 12, 0); ctx.lineTo(sun.r + 26, 0); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawGround() {
+    ctx.fillStyle = '#101c30';
+    ctx.fillRect(0, groundY, W, H - groundY);
+    ctx.strokeStyle = 'rgba(255,183,3,0.35)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(W, groundY); ctx.stroke();
+  }
+
+  function drawHouse(litLevel) {
+    // body
+    ctx.fillStyle = '#1a2740';
+    ctx.fillRect(house.x, house.y, house.w, house.h);
+    ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(house.x, house.y, house.w, house.h);
+    // roof
+    ctx.fillStyle = '#223252';
+    ctx.beginPath();
+    ctx.moveTo(roof.x1, roof.y1);
+    ctx.lineTo(roof.apexX, roof.apexY);
+    ctx.lineTo(roof.x2, roof.y2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    // door
+    ctx.fillStyle = '#2c3d60';
+    roundRect(house.x + 40, groundY - 92, 56, 92, 6); ctx.fill();
+    // windows glow when powered
+    const winGlow = `rgba(255,214,90,${0.15 + 0.75 * litLevel})`;
+    ctx.fillStyle = winGlow;
+    roundRect(house.x + 140, house.y + 55, 70, 55, 6); ctx.fill();
+    roundRect(house.x + 250, house.y + 55, 70, 55, 6); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+    roundRect(house.x + 140, house.y + 55, 70, 55, 6); ctx.stroke();
+    roundRect(house.x + 250, house.y + 55, 70, 55, 6); ctx.stroke();
+    if (litLevel > 0.05) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(255,200,60,0.9)';
+      ctx.shadowBlur = 30 * litLevel;
+      ctx.fillStyle = winGlow;
+      roundRect(house.x + 140, house.y + 55, 70, 55, 6); ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function drawRail(p) { // p: 0..1 build progress
+    if (p <= 0) return;
+    ctx.save();
+    ctx.strokeStyle = '#9aa7bd';
+    ctx.lineWidth = 6; ctx.lineCap = 'round';
+    const ex = slopeStart.x + (slopeEnd.x - slopeStart.x) * p;
+    const ey = slopeStart.y + (slopeEnd.y - slopeStart.y) * p;
+    ctx.beginPath(); ctx.moveTo(slopeStart.x, slopeStart.y); ctx.lineTo(ex, ey); ctx.stroke();
+    // second rail offset
+    ctx.beginPath(); ctx.moveTo(slopeStart.x + 8, slopeStart.y + 16); ctx.lineTo(ex + 8, ey + 16); ctx.stroke();
+    // anchor bolts
+    ctx.fillStyle = '#ffb703';
+    for (let i = 0; i < NP; i++) {
+      if (p > (i + 0.5) / NP) {
+        const s = panelSlots[i];
+        ctx.beginPath(); ctx.arc(s.x, s.y + 8, 4, 0, 7); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawPanel(cx, cy, alpha, glow) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(slopeAng);
+    ctx.globalAlpha = alpha;
+    if (glow > 0.02) {
+      ctx.shadowColor = 'rgba(46,196,255,0.9)';
+      ctx.shadowBlur = 24 * glow;
+    }
+    ctx.fillStyle = '#0e2f66';
+    roundRect(-38, -26, 76, 52, 5); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#8f9bb0'; ctx.lineWidth = 3;
+    roundRect(-38, -26, 76, 52, 5); ctx.stroke();
+    ctx.strokeStyle = 'rgba(90,150,230,0.8)'; ctx.lineWidth = 1.5;
+    for (let i = 1; i < 3; i++) { ctx.beginPath(); ctx.moveTo(-38, -26 + i * 17.3); ctx.lineTo(38, -26 + i * 17.3); ctx.stroke(); }
+    for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-38 + i * 19, -26); ctx.lineTo(-38 + i * 19, 26); ctx.stroke(); }
+    // glass shine
+    ctx.fillStyle = `rgba(255,255,255,${0.08 + glow * 0.1})`;
+    ctx.beginPath();
+    ctx.moveTo(-30, -26); ctx.lineTo(-10, -26); ctx.lineTo(-26, 26); ctx.lineTo(-38, 26); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawInverter(p, on) {
+    if (p <= 0) return;
+    ctx.save();
+    ctx.globalAlpha = ease(p);
+    ctx.fillStyle = '#243a5e';
+    roundRect(inverter.x, inverter.y, inverter.w, inverter.h, 8); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 2;
+    roundRect(inverter.x, inverter.y, inverter.w, inverter.h, 8); ctx.stroke();
+    // screen
+    ctx.fillStyle = on ? '#2dd4a0' : '#132038';
+    if (on) { ctx.shadowColor = 'rgba(45,212,160,0.9)'; ctx.shadowBlur = 16; }
+    roundRect(inverter.x + 10, inverter.y + 12, inverter.w - 20, 22, 4); ctx.fill();
+    ctx.shadowBlur = 0;
+    // LED
+    ctx.fillStyle = on ? (Math.sin(t * 6) > 0 ? '#2ec4ff' : '#1a5f7a') : '#3a4a66';
+    ctx.beginPath(); ctx.arc(inverter.x + inverter.w / 2, inverter.y + 56, 6, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+    ctx.font = '11px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('INVERTER', inverter.x + inverter.w / 2, inverter.y + inverter.h + 16);
+    ctx.restore();
+  }
+
+  function drawMeter(p, spinning) {
+    if (p <= 0) return;
+    ctx.save();
+    ctx.globalAlpha = ease(p);
+    ctx.fillStyle = '#1d2c48';
+    ctx.beginPath(); ctx.arc(meter.x, meter.y, meter.r, 0, 7); ctx.fill();
+    ctx.strokeStyle = spinning ? '#ffb703' : 'rgba(255,255,255,0.3)';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(meter.x, meter.y, meter.r, 0, 7); ctx.stroke();
+    // needle
+    ctx.save();
+    ctx.translate(meter.x, meter.y);
+    ctx.rotate(spinning ? t * 3 : -0.8);
+    ctx.strokeStyle = '#ff5e3a'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(0, 4); ctx.lineTo(0, -meter.r + 8); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+    ctx.font = '11px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('NET METER', meter.x, meter.y + meter.r + 18);
+    ctx.restore();
+  }
+
+  function drawPole(p) {
+    if (p <= 0) return;
+    ctx.save();
+    ctx.globalAlpha = ease(p);
+    ctx.strokeStyle = '#5b6a85'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(pole.x, pole.y); ctx.lineTo(pole.x, pole.y - 230); ctx.stroke();
+    ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(pole.x - 46, pole.y - 210); ctx.lineTo(pole.x + 46, pole.y - 210); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pole.x - 34, pole.y - 180); ctx.lineTo(pole.x + 34, pole.y - 180); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+    ctx.font = '11px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('GRID', pole.x, pole.y - 246);
+    ctx.restore();
+  }
+
+  function wirePath(points, p, color, lw) {
+    if (p <= 0) return;
+    ctx.save();
+    ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // total length
+    let total = 0;
+    for (let i = 1; i < points.length; i++) total += Math.hypot(points[i].x - points[i-1].x, points[i].y - points[i-1].y);
+    let remain = total * ease(p);
+    ctx.beginPath();
+    ctx.moveTo(points[0].x, points[0].y);
+    for (let i = 1; i < points.length && remain > 0; i++) {
+      const d = Math.hypot(points[i].x - points[i-1].x, points[i].y - points[i-1].y);
+      if (d <= remain) { ctx.lineTo(points[i].x, points[i].y); remain -= d; }
+      else {
+        const f = remain / d;
+        ctx.lineTo(points[i-1].x + (points[i].x - points[i-1].x) * f, points[i-1].y + (points[i].y - points[i-1].y) * f);
+        remain = 0;
+      }
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // DC wire: last panel -> down roof edge -> inverter top
+  const dcWire = [
+    { x: slopeEnd.x - 8, y: slopeEnd.y + 8 },
+    { x: house.x + house.w + 44, y: house.y + 40 },
+    { x: inverter.x + inverter.w / 2, y: house.y + 40 },
+    { x: inverter.x + inverter.w / 2, y: inverter.y }
+  ];
+  // AC wire: inverter -> meter
+  const acWire = [
+    { x: inverter.x + inverter.w, y: inverter.y + inverter.h / 2 },
+    { x: meter.x, y: inverter.y + inverter.h / 2 },
+    { x: meter.x, y: meter.y - meter.r }
+  ];
+  // Grid wire: meter -> pole
+  const gridWire = [
+    { x: meter.x + meter.r, y: meter.y },
+    { x: pole.x - 46, y: pole.y - 208 }
+  ];
+  // House feed: meter -> house
+  const houseWire = [
+    { x: meter.x - meter.r, y: meter.y },
+    { x: house.x + house.w, y: meter.y }
+  ];
+
+  function flowDots(points, speed, color, size, active) {
+    if (!active) return;
+    let total = 0;
+    const lens = [0];
+    for (let i = 1; i < points.length; i++) { total += Math.hypot(points[i].x - points[i-1].x, points[i].y - points[i-1].y); lens.push(total); }
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.shadowColor = color; ctx.shadowBlur = 10;
+    const n = Math.max(2, Math.floor(total / 60));
+    for (let k = 0; k < n; k++) {
+      let dist = ((t * speed + k * (total / n)) % total);
+      for (let i = 1; i < points.length; i++) {
+        if (dist <= lens[i]) {
+          const f = (dist - lens[i-1]) / (lens[i] - lens[i-1]);
+          const x = points[i-1].x + (points[i].x - points[i-1].x) * f;
+          const y = points[i-1].y + (points[i].y - points[i-1].y) * f;
+          ctx.beginPath(); ctx.arc(x, y, size, 0, 7); ctx.fill();
+          break;
+        }
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawDrone(p) { // phase 1 scanning drone
+    if (p <= 0 || p >= 1) return;
+    const dx = 200 + 700 * (0.5 - 0.5 * Math.cos(p * Math.PI * 2)); // sweep back & forth
+    const dy = 150 + Math.sin(t * 3) * 8;
+    ctx.save();
+    // scan beam
+    const beam = ctx.createLinearGradient(dx, dy, dx, roof.apexY + 60);
+    beam.addColorStop(0, 'rgba(46,196,255,0.35)');
+    beam.addColorStop(1, 'rgba(46,196,255,0)');
+    ctx.fillStyle = beam;
+    ctx.beginPath();
+    ctx.moveTo(dx, dy + 8);
+    ctx.lineTo(dx - 90, roof.apexY + 80);
+    ctx.lineTo(dx + 90, roof.apexY + 80);
+    ctx.closePath(); ctx.fill();
+    // body
+    ctx.fillStyle = '#e8edf5';
+    roundRect(dx - 16, dy - 5, 32, 10, 5); ctx.fill();
+    ctx.strokeStyle = '#9aa7bd'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(dx - 26, dy - 8); ctx.lineTo(dx - 8, dy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(dx + 26, dy - 8); ctx.lineTo(dx + 8, dy); ctx.stroke();
+    // rotors
+    ctx.strokeStyle = 'rgba(255,255,255,0.8)';
+    const r = 10 + Math.sin(t * 40) * 3;
+    ctx.beginPath(); ctx.moveTo(dx - 26 - r, dy - 8); ctx.lineTo(dx - 26 + r, dy - 8); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(dx + 26 - r, dy - 8); ctx.lineTo(dx + 26 + r, dy - 8); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawBlueprint(p) { // phase 1 wireframe overlay on roof
+    if (p <= 0) return;
+    ctx.save();
+    ctx.globalAlpha = p * (t < 6 ? 1 : Math.max(0, 1 - (t - 6)));
+    ctx.strokeStyle = '#2ec4ff';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([6, 5]);
+    for (const s of panelSlots) {
+      ctx.save();
+      ctx.translate(s.x, s.y);
+      ctx.rotate(slopeAng);
+      ctx.strokeRect(-38, -26, 76, 52);
+      ctx.restore();
+    }
+    ctx.setLineDash([]);
+    ctx.restore();
+  }
+
+  function drawCrane(p) { // phase 3: panels lowered in
+    // handled by per-panel animation
+  }
+
+  function drawSunbeams(active) {
+    if (!active) return;
+    ctx.save();
+    for (const s of panelSlots) {
+      const g = ctx.createLinearGradient(sun.x, sun.y, s.x, s.y);
+      g.addColorStop(0, 'rgba(255,200,70,0.25)');
+      g.addColorStop(1, 'rgba(255,200,70,0.02)');
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 14;
+      ctx.beginPath(); ctx.moveTo(sun.x, sun.y + sun.r); ctx.lineTo(s.x, s.y); ctx.stroke();
+    }
+    // photon particles
+    ctx.fillStyle = '#ffd97a';
+    ctx.shadowColor = '#ffb703'; ctx.shadowBlur = 8;
+    for (let i = 0; i < panelSlots.length; i++) {
+      const s = panelSlots[i];
+      for (let k = 0; k < 3; k++) {
+        const f = ((t * 0.35 + k * 0.33 + i * 0.11) % 1);
+        const x = sun.x + (s.x - sun.x) * f;
+        const y = sun.y + sun.r + (s.y - sun.y - sun.r) * f;
+        ctx.beginPath(); ctx.arc(x, y, 3.4, 0, 7); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawStatsHud(p) { // phase 6 HUD
+    if (p <= 0) return;
+    ctx.save();
+    ctx.globalAlpha = ease(p);
+    const bx = 40, by = 60;
+    ctx.fillStyle = 'rgba(10,16,28,0.8)';
+    roundRect(bx, by, 250, 118, 12); ctx.fill();
+    ctx.strokeStyle = 'rgba(45,212,160,0.5)';
+    roundRect(bx, by, 250, 118, 12); ctx.stroke();
+    ctx.fillStyle = '#2dd4a0';
+    ctx.font = '700 13px "Space Grotesk", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('● SYSTEM LIVE', bx + 18, by + 28);
+    ctx.fillStyle = '#e8edf5';
+    ctx.font = '700 26px "Space Grotesk", sans-serif';
+    const kw = (3.2 + Math.sin(t * 1.4) * 0.4).toFixed(2);
+    ctx.fillText(kw + ' kW', bx + 18, by + 62);
+    ctx.fillStyle = '#9aa7bd';
+    ctx.font = '12px Inter, sans-serif';
+    ctx.fillText('Current generation', bx + 18, by + 80);
+    ctx.fillStyle = '#ffb703';
+    ctx.font = '600 13px Inter, sans-serif';
+    ctx.fillText('₹' + Math.floor(240 + (t - 30) * 14) + ' saved today', bx + 18, by + 103);
+    ctx.restore();
+  }
+
+  /* ---------- master draw ---------- */
+  function draw() {
+    const producing = t >= 30;
+    drawSky(t >= 24);
+    drawGround();
+    drawPole(seg(24, 25.5));
+    drawHouse(producing ? ease(seg(30.5, 32)) : 0);
+
+    // Phase 1: drone + blueprint
+    drawDrone(seg(0.5, 5.5));
+    drawBlueprint(seg(2, 5));
+
+    // Phase 2: rails
+    drawRail(ease(seg(6.5, 11.5)));
+
+    // Phase 3: panels drop in one by one
+    for (let i = 0; i < NP; i++) {
+      const p = ease(seg(12.3 + i * 1.2, 13.5 + i * 1.2));
+      if (p <= 0) continue;
+      const slot = panelSlots[i];
+      const y = slot.y - (1 - p) * 220;
+      const glow = producing ? 0.6 + Math.sin(t * 2 + i) * 0.3 : 0;
+      drawPanel(slot.x, y, p, glow);
+    }
+
+    // Phase 4: inverter + DC wiring
+    drawInverter(seg(18.2, 19.4), t >= 24);
+    wirePath(dcWire, seg(19.5, 22.5), '#ff5e3a', 4);
+    wirePath(acWire, seg(22.5, 23.8), '#2ec4ff', 4);
+
+    // Phase 5: meter + grid + house wires
+    drawMeter(seg(25.5, 26.8), producing);
+    wirePath(gridWire, seg(27, 28.6), '#9aa7bd', 3);
+    wirePath(houseWire, seg(28.6, 29.6), '#2dd4a0', 4);
+
+    // Phase 6: production!
+    drawSunbeams(producing);
+    flowDots(dcWire, 120, '#ffb703', 4, producing);
+    flowDots(acWire, 140, '#2ec4ff', 4, producing);
+    flowDots(houseWire, 100, '#2dd4a0', 4, producing);
+    flowDots(gridWire, 80, '#9aa7bd', 3, producing);
+    drawStatsHud(seg(31, 33));
+
+    // phase label watermark
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    ctx.font = '700 90px "Space Grotesk", sans-serif';
+    ctx.textAlign = 'right';
+    const ph = currentPhase();
+    ctx.fillText('0' + (ph + 1), W - 36, H - 40);
+    ctx.restore();
+  }
+
+  function currentPhase() {
+    for (let i = PHASES.length - 1; i >= 0; i--) if (t >= PHASES[i].t) return i;
+    return 0;
+  }
+
+  /* ---------- UI wiring ---------- */
+  const playBtn = document.getElementById('playBtn');
+  const replayBtn = document.getElementById('replayBtn');
+  const tl = document.getElementById('timeline');
+  const tlFill = document.getElementById('tlFill');
+  const tlDot = document.getElementById('tlDot');
+  const timeLabel = document.getElementById('timeLabel');
+  const phaseTitle = document.getElementById('phaseTitle');
+  const phaseDesc = document.getElementById('phaseDesc');
+  const cards = Array.from(document.querySelectorAll('.phase-card'));
+
+  function fmt(s) { return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); }
+
+  function syncUI() {
+    const pct = (t / DUR) * 100;
+    tlFill.style.width = pct + '%';
+    tlDot.style.left = pct + '%';
+    timeLabel.textContent = fmt(t) + ' / ' + fmt(DUR);
+    const ph = currentPhase();
+    phaseTitle.innerHTML = '<b>' + PHASES[ph].title + '</b>' + PHASES[ph].name;
+    phaseDesc.textContent = PHASES[ph].desc;
+    cards.forEach((c, i) => c.classList.toggle('active', i === ph));
+  }
+
+  playBtn.addEventListener('click', () => {
+    playing = !playing;
+    playBtn.textContent = playing ? '❚❚' : '▶';
+    if (playing && t >= DUR) t = 0;
+  });
+  replayBtn.addEventListener('click', () => { t = 0; playing = true; playBtn.textContent = '❚❚'; });
+
+  function scrub(e) {
+    const r = tl.getBoundingClientRect();
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    t = clamp01(x / r.width) * DUR;
+    syncUI();
+  }
+  let scrubbing = false;
+  tl.addEventListener('mousedown', e => { scrubbing = true; scrub(e); });
+  window.addEventListener('mousemove', e => scrubbing && scrub(e));
+  window.addEventListener('mouseup', () => scrubbing = false);
+  tl.addEventListener('touchstart', e => { scrubbing = true; scrub(e); }, { passive: true });
+  tl.addEventListener('touchmove', e => scrubbing && scrub(e), { passive: true });
+  tl.addEventListener('touchend', () => scrubbing = false);
+
+  cards.forEach((c, i) => c.addEventListener('click', () => {
+    t = PHASES[i].t + 0.01;
+    playing = true; playBtn.textContent = '❚❚';
+    syncUI();
+  }));
+
+  /* ---------- main loop ---------- */
+  function loop(now) {
+    requestAnimationFrame(loop);
+    if (last === null) last = now;
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    if (playing) {
+      t += dt;
+      if (t >= DUR) { t = DUR; playing = false; playBtn.textContent = '▶'; }
+      syncUI();
+    }
+    draw();
+  }
+  syncUI();
+  draw();
+  requestAnimationFrame(loop);
+
+  // Autoplay when scrolled into view
+  const vio = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting && t === 0 && !playing) {
+        playing = true; playBtn.textContent = '❚❚';
+        vio.disconnect();
+      }
+    });
+  }, { threshold: 0.45 });
+  vio.observe(cv);
+})();
+</script>
+</body>
+</html>

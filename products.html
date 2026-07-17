@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar Products & Systems — SuryaVolt Energy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .filter-bar { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 34px 0 10px; }
+  .filter-btn { padding: 10px 22px; border-radius: 999px; border: 1px solid var(--card-border); background: rgba(255,255,255,0.04); color: var(--text-dim); font-size: 0.9rem; font-weight: 600; transition: all 0.25s; }
+  .filter-btn:hover { color: var(--text); border-color: rgba(255,183,3,0.4); }
+  .filter-btn.active { background: var(--grad-solar); color: #1a1000; border-color: transparent; }
+  .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 36px; }
+  .product { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+  .product .p-visual { height: 170px; display: grid; place-items: center; font-size: 4rem; background: linear-gradient(160deg, rgba(255,183,3,0.1), rgba(46,196,255,0.06)); border-bottom: 1px solid var(--card-border); position: relative; overflow: hidden; }
+  .product .p-visual::after { content: ''; position: absolute; inset: -60%; background: conic-gradient(from 0deg, transparent 70%, rgba(255,255,255,0.08), transparent 80%); animation: sweep 6s linear infinite; pointer-events: none; }
+  .product .p-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .product:hover .p-visual img { transform: scale(1.08); }
+  @keyframes sweep { to { transform: rotate(360deg); } }
+  .product .p-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+  .product h3 { font-size: 1.15rem; margin: 10px 0 6px; }
+  .product .p-desc { color: var(--text-dim); font-size: 0.9rem; flex: 1; }
+  .p-specs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .p-spec { font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid var(--card-border); color: var(--text-dim); }
+  .p-price { display: flex; align-items: baseline; gap: 8px; margin-bottom: 14px; }
+  .p-price b { font-family: var(--font-head); font-size: 1.35rem; color: var(--amber); }
+  .p-price span { font-size: 0.78rem; color: var(--text-dim); }
+  .p-cta { text-align: center; padding: 11px; border-radius: 12px; background: rgba(255,183,3,0.1); border: 1px solid rgba(255,183,3,0.3); color: var(--amber); font-weight: 600; font-size: 0.9rem; transition: all 0.25s; }
+  .p-cta:hover { background: var(--grad-solar); color: #1a1000; }
+  .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 46px; }
+  .pkg { position: relative; padding: 36px 30px; text-align: center; }
+  .pkg.popular { border-color: var(--amber); box-shadow: var(--shadow-glow); }
+  .pkg .pop-tag { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--grad-solar); color: #1a1000; font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; padding: 5px 16px; border-radius: 999px; }
+  .pkg .kw { font-family: var(--font-head); font-size: 2.6rem; font-weight: 700; }
+  .pkg .kw small { font-size: 1.1rem; color: var(--text-dim); }
+  .pkg ul { list-style: none; margin: 22px 0; text-align: left; }
+  .pkg li { padding: 9px 0; border-bottom: 1px dashed rgba(255,255,255,0.08); color: var(--text-dim); font-size: 0.92rem; }
+  .pkg li b { color: var(--text); }
+  .pkg .final-price { font-family: var(--font-head); font-size: 1.7rem; color: var(--green); margin: 6px 0 18px; }
+  .pkg .strike { text-decoration: line-through; color: var(--text-dim); font-size: 1rem; margin-right: 10px; }
+  @media (max-width: 960px) { .product-grid, .pkg-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 680px) { .product-grid, .pkg-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+<div class="grid-overlay"></div>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><span class="sun-mark">☀</span>Surya<em>Volt</em></a>
+    <button class="hamburger" aria-label="Menu">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="installation.html">Installation</a></li>
+      <li><a href="technology.html">Technology</a></li>
+      <li><a href="products.html" class="active">Products</a></li>
+      <li><a href="roi.html">ROI Calculator</a></li>
+      <li><a href="contact.html" class="nav-cta">Get Free Quote</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <span class="section-tag">Product Catalog</span>
+    <h1>Solar <span style="background: var(--grad-solar); -webkit-background-clip: text; background-clip: text; color: transparent;">Products</span> & Complete Systems</h1>
+    <p>Tier-1 panels, smart inverters, batteries and accessories — plus ready-to-install packages with subsidy applied. All prices indicative, inclusive of GST.</p>
+  </div>
+</header>
+
+<!-- ============ Complete packages ============ -->
+<section style="padding-top: 20px;">
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag">Ready Packages</span>
+      <h2 class="section-title">🏠 Household Rooftop <span class="grad">Packages</span></h2>
+      <p class="section-sub">Turnkey price including panels, inverter, structure, wiring, installation, net-metering & subsidy paperwork.</p>
+    </div>
+    <div class="pkg-grid">
+      <div class="card pkg reveal">
+        <div class="kw">2 <small>kW</small></div>
+        <p style="color: var(--text-dim); font-size: 0.9rem;">1–2 BHK homes · ~240 units/month</p>
+        <ul>
+          <li><b>4×</b> 550 Wp Mono PERC panels</li>
+          <li><b>2 kW</b> string inverter (dual MPPT)</li>
+          <li>Galvanised structure + BOS</li>
+          <li>Subsidy: <b style="color: var(--green);">₹60,000</b></li>
+          <li>Payback: <b>~3.5 years</b></li>
+        </ul>
+        <div><span class="strike">₹1,32,000</span><div class="final-price">₹72,000*</div></div>
+        <a href="contact.html" class="btn btn-ghost" style="width: 100%; justify-content: center;">Get Exact Quote</a>
+      </div>
+      <div class="card pkg popular reveal reveal-d1">
+        <div class="pop-tag">MOST POPULAR</div>
+        <div class="kw">3 <small>kW</small></div>
+        <p style="color: var(--text-dim); font-size: 0.9rem;">2–3 BHK homes · ~360 units/month</p>
+        <ul>
+          <li><b>6×</b> 550 Wp Mono PERC panels</li>
+          <li><b>3 kW</b> string inverter (dual MPPT)</li>
+          <li>Galvanised structure + BOS</li>
+          <li>Subsidy: <b style="color: var(--green);">₹78,000</b></li>
+          <li>Payback: <b>~3.6 years</b></li>
+        </ul>
+        <div><span class="strike">₹1,85,000</span><div class="final-price">₹1,07,000*</div></div>
+        <a href="contact.html" class="btn btn-solar" style="width: 100%; justify-content: center;">Get Exact Quote</a>
+      </div>
+      <div class="card pkg reveal reveal-d2">
+        <div class="kw">5 <small>kW</small></div>
+        <p style="color: var(--text-dim); font-size: 0.9rem;">Villas & bungalows · ~600 units/month</p>
+        <ul>
+          <li><b>9×</b> 575 Wp TOPCon panels</li>
+          <li><b>5 kW</b> string inverter (dual MPPT)</li>
+          <li>Elevated structure + BOS</li>
+          <li>Subsidy: <b style="color: var(--green);">₹78,000</b></li>
+          <li>Payback: <b>~4.2 years</b></li>
+        </ul>
+        <div><span class="strike">₹2,95,000</span><div class="final-price">₹2,17,000*</div></div>
+        <a href="contact.html" class="btn btn-ghost" style="width: 100%; justify-content: center;">Get Exact Quote</a>
+      </div>
+    </div>
+    <p class="center" style="color: var(--text-dim); font-size: 0.82rem; margin-top: 22px;">*Indicative price after PM Surya Ghar subsidy for eligible residential consumers. Final quote depends on site survey. Commercial systems priced per kW — <a href="contact.html" style="color: var(--amber);">contact us</a>.</p>
+  </div>
+</section>
+
+<!-- ============ Farmhouse packages ============ -->
+<section style="padding-top: 0;">
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag">For Farms & Weekend Homes</span>
+      <h2 class="section-title">🌾 Farmhouse & Agri <span class="grad-e">Packages</span></h2>
+      <p class="section-sub">Built for remote plots with weak or no grid — hybrid systems with battery backup, solar pumps under PM-KUSUM, and full installation included.</p>
+    </div>
+    <div class="pkg-grid">
+      <div class="card pkg reveal">
+        <div class="kw">3 <small>kW Hybrid</small></div>
+        <p style="color: var(--text-dim); font-size: 0.9rem;">Weekend farmhouse · lights, fans, fridge, pump</p>
+        <ul>
+          <li><b>6×</b> 550 Wp Mono PERC panels</li>
+          <li><b>3 kW</b> hybrid inverter</li>
+          <li><b>5 kWh</b> LiFePO₄ battery backup</li>
+          <li>Runs essentials <b>through the night</b></li>
+          <li>Works with or <b>without grid</b></li>
+        </ul>
+        <div class="final-price">₹3,05,000*</div>
+        <a href="contact.html" class="btn btn-ghost" style="width: 100%; justify-content: center;">Get Exact Quote</a>
+      </div>
+      <div class="card pkg popular reveal reveal-d1">
+        <div class="pop-tag">FARMHOUSE FAVOURITE</div>
+        <div class="kw">5 <small>kW Hybrid</small></div>
+        <p style="color: var(--text-dim); font-size: 0.9rem;">Full farmhouse · AC, borewell pump, appliances</p>
+        <ul>
+          <li><b>9×</b> 575 Wp TOPCon panels</li>
+          <li><b>5 kW</b> hybrid inverter</li>
+          <li><b>10 kWh</b> LiFePO₄ battery bank</li>
+          <li>24×7 power, <b>zero diesel genset</b></li>
+          <li>Elevated structure — <b>grow under panels</b></li>
+        </ul>
+        <div class="final-price">₹5,45,000*</div>
+        <a href="contact.html" class="btn btn-solar" style="width: 100%; justify-content: center;">Get Exact Quote</a>
+      </div>
+      <div class="card pkg reveal reveal-d2">
+        <div class="kw">5 <small>HP Pump</small></div>
+        <p style="color: var(--text-dim); font-size: 0.9rem;">Irrigation · PM-KUSUM subsidised solar pump</p>
+        <ul>
+          <li><b>4.8 kW</b> solar array + structure</li>
+          <li><b>5 HP</b> DC submersible pump + VFD</li>
+          <li>Up to <b>60% PM-KUSUM subsidy</b>†</li>
+          <li>~<b>1.6 lakh litres/day</b> water output</li>
+          <li>No grid, no diesel, <b>zero running cost</b></li>
+        </ul>
+        <div><span class="strike">₹3,10,000</span><div class="final-price">₹1,30,000*†</div></div>
+        <a href="contact.html" class="btn btn-ghost" style="width: 100%; justify-content: center;">Check KUSUM Eligibility</a>
+      </div>
+    </div>
+    <p class="center" style="color: var(--text-dim); font-size: 0.82rem; margin-top: 22px;">*Turnkey installed price, indicative. †PM-KUSUM subsidy varies by state and farmer category — we verify eligibility and file the application for you.</p>
+  </div>
+</section>
+
+<!-- ============ Individual products ============ -->
+<section style="background: rgba(255,255,255,0.015); border-block: 1px solid var(--card-border);">
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag">Components</span>
+      <h2 class="section-title">Individual <span class="grad-e">Products</span></h2>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-f="all">All</button>
+      <button class="filter-btn" data-f="panel">Panels</button>
+      <button class="filter-btn" data-f="inverter">Inverters</button>
+      <button class="filter-btn" data-f="battery">Batteries</button>
+      <button class="filter-btn" data-f="accessory">Accessories</button>
+      <button class="filter-btn" data-f="farm">Farm & Agri</button>
+    </div>
+    <div class="product-grid" id="productGrid">
+      <div class="card product tilt" data-cat="panel"><div class="p-visual"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=700&q=70" alt="Mono PERC solar panels" loading="lazy" onerror="this.remove()"></div><div class="p-body"><span class="badge badge-amber">PANEL</span><h3>SV-550 Mono PERC Half-Cut</h3><p class="p-desc">550 Wp, 144 half-cut cells, 21.2% efficiency. The value workhorse for residential rooftops.</p><div class="p-specs"><span class="p-spec">550 Wp</span><span class="p-spec">21.2% eff</span><span class="p-spec">25-yr warranty</span></div><div class="p-price"><b>₹12,650</b><span>per panel</span></div><a href="contact.html" class="p-cta">Enquire →</a></div></div>
+      <div class="card product tilt" data-cat="panel"><div class="p-visual"><img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=700&q=70" alt="N-Type TOPCon solar panels in sunlight" loading="lazy" onerror="this.remove()"></div><div class="p-body"><span class="badge badge-cyan">PANEL · PREMIUM</span><h3>SV-575 N-Type TOPCon</h3><p class="p-desc">575 Wp with 23% efficiency and –0.30%/°C temp coefficient. Built for hot Indian summers.</p><div class="p-specs"><span class="p-spec">575 Wp</span><span class="p-spec">23.0% eff</span><span class="p-spec">30-yr warranty</span></div><div class="p-price"><b>₹15,500</b><span>per panel</span></div><a href="contact.html" class="p-cta">Enquire →</a></div></div>
+      <div class="card product tilt" data-cat="panel"><div class="p-visual"><img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=700&q=70" alt="Bifacial glass-glass solar panels at sunset" loading="lazy" onerror="this.remove()"></div><div class="p-body"><span class="badge badge-green">PANEL · BIFACIAL</span><h3>SV-580 Bifacial Glass-Glass</h3><p class="p-desc">Up to +15% rear-side gain on elevated structures. Double-glass build for coastal durability.</p><div class="p-specs"><span class="p-spec">580 Wp+</span><span class="p-spec">Bifacial</span><span class="p-spec">30-yr warranty</span></div><div class="p-price"><b>₹17,200</b><span>per panel</span></div><a href="contact.html" class="p-cta">Enquire →</a></div></div>
+      <div class="card product tilt" data-cat="inverter"><div class="p-visual">⚡</div><div class="p-body"><span class="badge badge-amber">INVERTER</span><h3>SV-Grid 3K String Inverter</h3><p class="p-desc">3 kW on-grid, dual MPPT, 97.6% peak efficiency, IP65. Wi-Fi monitoring included.</p><div class="p-specs"><span class="p-spec">3 kW</span><span class="p-spec">2 MPPT</span><span class="p-spec">10-yr warranty</span></div><div class="p-price"><b>₹28,000</b><span>per unit</span></div><a href="contact.html" class="p-cta">Enquire →</a></div></div>
+      <div class="card product tilt" data-cat="inverter"><div class="p-visual">🔀</div><div class="p-body"><span class="badge badge-cyan">INVERTER · HYBRID</span><h3>SV-Hybrid 5K</h3><p class="p-desc">5 kW hybrid inverter with battery port and 10 ms backup switchover. Solar + storage ready.</p><div class="p-specs"><span class="p-spec">5 kW</span><span class="p-spec">48 V battery</span><span class="p-spec">10-yr warranty</span></div><div class="p-price"><b>₹62,000</b><span>per unit</span></div><a href="contact.html" class="p-cta">Enquire →</a></div></div>
+      <div class="card product tilt" data-cat="inverter"><div class="p-visual">🧩</div><div class="p-body"><span class="badge badge-green">MICROINVERTER</span><h3>SV-Micro 800</h3><p class="p-desc">Per-panel MPPT for shaded/complex roofs. Panel-level monitoring, 800 W per 2 panels.</p><div class="p-specs"><span class="p-spec">800 W</span><span class="p-spec">Per-panel MPPT</span><span class="p-spec">12-yr warranty</span></div><div class="p-price"><b>₹14,500</b><span>per unit</span></div><a href="contact.html" class="p-cta">Enquire →</a></div></div>
+      <div class="card product tilt" data-cat="battery"><div class="p-visual">🔋</div><div class="p-body"><span class="badge badge-amber">BATTERY</span><h3>SV-Store 5 kWh LiFePO₄</h3><p class="p-desc">Wall-mounted lithium battery, 6,000+ cycles, BMS-protected. Runs essentials through any power cut.</p><div class="p-specs"><span class="p-spec">5 kWh</span><span class="p-spec">6000 cycles</span><span class="p-spec">10-yr warranty</span></div><div class="p-price"><b>₹1,45,000</b><span>per unit</span></div><a href="contact.html" class="p-cta">Enquire →</a></div></div>
+      <div class="card product tilt" data-cat="battery"><div class="p-visual">🔌</div><div class="p-body"><span class="badge badge-cyan">BATTERY · COMPACT</span><h3>SV-Store 2.5 kWh</h3><p class="p-desc">Compact backup for lights, fans, Wi-Fi and one refrigerator for 4–5 hours.</p><div class="p-specs"><span class="p-spec">2.5 kWh</span><span class="p-spec">6000 cycles</span><span class="p-spec">8-yr warranty</span></div><div class="p-price"><b>₹78,000</b><span>per unit</span></div><a href="contact.html" class="p-cta">Enquire →</a></div></div>
+      <div class="card product tilt" data-cat="accessory"><div class="p-visual">📡</div><div class="p-body"><span class="badge badge-green">ACCESSORY</span><h3>SV-Monitor 4G Logger</h3><p class="p-desc">4G data logger with app dashboard, generation alerts and monthly savings reports.</p><div class="p-specs"><span class="p-spec">4G + Wi-Fi</span><span class="p-spec">App included</span></div><div class="p-price"><b>₹6,500</b><span>per unit</span></div><a href="contact.html" class="p-cta">Enquire →</a></div></div>
+      <div class="card product tilt" data-cat="accessory"><div class="p-visual">🚿</div><div class="p-body"><span class="badge badge-amber">ACCESSORY</span><h3>Auto Cleaning Kit</h3><p class="p-desc">Sprinkler-based panel cleaning system with timer — recovers 3–5% yield lost to dust.</p><div class="p-specs"><span class="p-spec">Timer control</span><span class="p-spec">DIY install</span></div><div class="p-price"><b>₹9,800</b><span>per 3 kW</span></div><a href="contact.html" class="p-cta">Enquire →</a></div></div>
+      <div class="card product tilt" data-cat="accessory"><div class="p-visual">🛡</div><div class="p-body"><span class="badge badge-cyan">ACCESSORY</span><h3>Surge Protection Kit</h3><p class="p-desc">Type-II DC+AC SPDs with earthing electrodes and lightning arrestor for full-site protection.</p><div class="p-specs"><span class="p-spec">DC + AC</span><span class="p-spec">IS-compliant</span></div><div class="p-price"><b>₹8,200</b><span>per system</span></div><a href="contact.html" class="p-cta">Enquire →</a></div></div>
+      <div class="card product tilt" data-cat="accessory"><div class="p-visual">🌡</div><div class="p-body"><span class="badge badge-green">ACCESSORY</span><h3>Solar Water Heater 200 L</h3><p class="p-desc">Evacuated tube collector, 200 litres/day hot water. Cuts geyser electricity to zero.</p><div class="p-specs"><span class="p-spec">200 LPD</span><span class="p-spec">5-yr warranty</span></div><div class="p-price"><b>₹24,000</b><span>installed</span></div><a href="contact.html" class="p-cta">Enquire →</a></div></div>
+      <div class="card product tilt" data-cat="farm"><div class="p-visual">💧</div><div class="p-body"><span class="badge badge-amber">FARM · PUMP</span><h3>SV-Agri 3 HP Solar Pump</h3><p class="p-desc">DC submersible pump with 3 kW array for borewells up to 50 m head. PM-KUSUM eligible — installation and subsidy filing included.</p><div class="p-specs"><span class="p-spec">3 HP</span><span class="p-spec">~1 lakh L/day</span><span class="p-spec">5-yr warranty</span></div><div class="p-price"><b>₹2,05,000</b><span>before subsidy</span></div><a href="contact.html" class="p-cta">Enquire →</a></div></div>
+      <div class="card product tilt" data-cat="farm"><div class="p-visual">🚜</div><div class="p-body"><span class="badge badge-cyan">FARM · PUMP</span><h3>SV-Agri 7.5 HP Solar Pump</h3><p class="p-desc">Heavy-duty irrigation for larger holdings — 7.2 kW array, VFD controller, remote on/off from your phone.</p><div class="p-specs"><span class="p-spec">7.5 HP</span><span class="p-spec">~2.4 lakh L/day</span><span class="p-spec">5-yr warranty</span></div><div class="p-price"><b>₹4,40,000</b><span>before subsidy</span></div><a href="contact.html" class="p-cta">Enquire →</a></div></div>
+      <div class="card product tilt" data-cat="farm"><div class="p-visual">🔦</div><div class="p-body"><span class="badge badge-green">FARM · LIGHTING</span><h3>Solar Street Light 20 W</h3><p class="p-desc">All-in-one pole light with motion sensor and 3-night battery autonomy. Lights up farm paths and gates with zero wiring.</p><div class="p-specs"><span class="p-spec">20 W LED</span><span class="p-spec">Dusk-to-dawn</span><span class="p-spec">2-yr warranty</span></div><div class="p-price"><b>₹8,500</b><span>per pole, installed</span></div><a href="contact.html" class="p-cta">Enquire →</a></div></div>
+      <div class="card product tilt" data-cat="farm"><div class="p-visual">🐄</div><div class="p-body"><span class="badge badge-amber">FARM · FENCING</span><h3>Solar Fence Energizer Kit</h3><p class="p-desc">ISI-marked energizer with 40 W panel and battery — protects crops from wild animals across up to 5 acres.</p><div class="p-specs"><span class="p-spec">Up to 5 acres</span><span class="p-spec">ISI marked</span><span class="p-spec">2-yr warranty</span></div><div class="p-price"><b>₹28,000</b><span>kit + install</span></div><a href="contact.html" class="p-cta">Enquire →</a></div></div>
+      <div class="card product tilt" data-cat="farm"><div class="p-visual">🌱</div><div class="p-body"><span class="badge badge-cyan">FARM · DRYER</span><h3>Solar Crop Dryer 100 kg</h3><p class="p-desc">Polyhouse-type dryer for turmeric, chillies and grains — faster, hygienic drying that fetches better market prices.</p><div class="p-specs"><span class="p-spec">100 kg/batch</span><span class="p-spec">No running cost</span></div><div class="p-price"><b>₹65,000</b><span>installed</span></div><a href="contact.html" class="p-cta">Enquire →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2>Need Help Choosing?</h2>
+      <p>Share your electricity bill and roof size — we'll design the perfect system and quote within 48 hours.</p>
+      <a href="contact.html" class="btn btn-solar">Get a Custom Quote</a>
+      <a href="roi.html" class="btn btn-ghost" style="margin-left: 12px;">Check Your ROI First</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+      <span>© 2026 SuryaVolt Energy Pvt. Ltd.</span>
+      <span><a href="index.html" style="color: var(--amber);">Home</a> · <a href="technology.html" style="color: var(--amber);">Technology</a> · <a href="roi.html" style="color: var(--amber);">ROI</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+/* product filter */
+(function () {
+  const btns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('#productGrid .product');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const f = b.dataset.f;
+    cards.forEach(c => {
+      const show = f === 'all' || c.dataset.cat === f;
+      c.style.display = show ? '' : 'none';
+      if (show) { c.style.animation = 'none'; c.offsetHeight; c.style.animation = 'fadeUp 0.5s ease'; }
+    });
+  }));
+  const style = document.createElement('style');
+  style.textContent = '@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }';
+  document.head.appendChild(style);
+})();
+</script>
+</body>
+</html>

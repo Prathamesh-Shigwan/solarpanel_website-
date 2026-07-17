@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROI Calculator — SuryaVolt Energy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .calc-grid { display: grid; grid-template-columns: 400px 1fr; gap: 28px; align-items: start; }
+  .calc-panel { position: sticky; top: 100px; }
+  .slider-row { margin-bottom: 26px; }
+  .slider-row .lbl { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .slider-row .lbl label { font-size: 0.9rem; font-weight: 600; }
+  .slider-row .lbl output { font-family: var(--font-head); font-size: 1.05rem; color: var(--amber); font-weight: 700; }
+  .toggle-row { display: flex; gap: 10px; margin-bottom: 26px; }
+  .toggle-btn { flex: 1; padding: 11px; border-radius: 12px; border: 1px solid var(--card-border); background: rgba(255,255,255,0.04); color: var(--text-dim); font-weight: 600; font-size: 0.88rem; transition: all 0.25s; }
+  .toggle-btn.active { background: var(--grad-solar); color: #1a1000; border-color: transparent; }
+  .result-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+  .result-card { padding: 22px 18px; border-radius: 16px; background: var(--card); border: 1px solid var(--card-border); text-align: center; }
+  .result-card .rv { font-family: var(--font-head); font-size: 1.55rem; font-weight: 700; }
+  .result-card .rl { font-size: 0.78rem; color: var(--text-dim); margin-top: 4px; }
+  .rv.amber { color: var(--amber); } .rv.green { color: var(--green); } .rv.cyan { color: var(--cyan); }
+  .chart-card { padding: 26px; border-radius: 18px; background: var(--card); border: 1px solid var(--card-border); }
+  #roiChart { width: 100%; height: auto; }
+  .breakdown { margin-top: 24px; }
+  .bd-row { display: flex; justify-content: space-between; padding: 12px 4px; border-bottom: 1px dashed rgba(255,255,255,0.1); font-size: 0.93rem; }
+  .bd-row span:first-child { color: var(--text-dim); }
+  .bd-row span:last-child { font-weight: 600; font-family: var(--font-head); }
+  .bd-row.total { border-bottom: none; font-size: 1.05rem; }
+  .bd-row.total span:last-child { color: var(--green); }
+  @media (max-width: 960px) { .calc-grid { grid-template-columns: 1fr; } .calc-panel { position: static; } .result-cards { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 680px) {
+    .result-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .result-card { padding: 16px 10px; }
+    .result-card .rv { font-size: 1.2rem; }
+    .chart-card { padding: 16px 10px; }
+    .bd-row { font-size: 0.85rem; }
+    .toggle-btn { font-size: 0.8rem; padding: 10px 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+<div class="grid-overlay"></div>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><span class="sun-mark">☀</span>Surya<em>Volt</em></a>
+    <button class="hamburger" aria-label="Menu">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="installation.html">Installation</a></li>
+      <li><a href="technology.html">Technology</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="roi.html" class="active">ROI Calculator</a></li>
+      <li><a href="contact.html" class="nav-cta">Get Free Quote</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <span class="section-tag">Interactive Calculator</span>
+    <h1>Your Solar <span style="background: var(--grad-energy); -webkit-background-clip: text; background-clip: text; color: transparent;">Return on Investment</span></h1>
+    <p>Move the sliders to see your system size, payback period and 25-year savings — with the PM Surya Ghar subsidy applied automatically.</p>
+  </div>
+</header>
+
+<section style="padding-top: 10px;">
+  <div class="container">
+    <div class="calc-grid">
+      <!-- Inputs -->
+      <div class="card calc-panel reveal visible">
+        <h3 style="margin-bottom: 24px;">⚙ Your Details</h3>
+        <div class="toggle-row">
+          <button class="toggle-btn active" id="btnRes">🏠 Residential</button>
+          <button class="toggle-btn" id="btnCom">🏢 Commercial</button>
+        </div>
+        <div class="slider-row">
+          <div class="lbl"><label for="bill">Monthly electricity bill</label><output id="billOut">₹3,500</output></div>
+          <input type="range" id="bill" min="1000" max="50000" step="500" value="3500">
+        </div>
+        <div class="slider-row">
+          <div class="lbl"><label for="tariff">Grid tariff (₹/unit)</label><output id="tariffOut">₹8.0</output></div>
+          <input type="range" id="tariff" min="4" max="14" step="0.5" value="8">
+        </div>
+        <div class="slider-row">
+          <div class="lbl"><label for="sunHours">Avg. sun generation (units/kW/day)</label><output id="sunOut">4.0</output></div>
+          <input type="range" id="sunHours" min="3" max="5.5" step="0.1" value="4">
+        </div>
+        <div class="slider-row">
+          <div class="lbl"><label for="escalation">Tariff escalation (%/yr)</label><output id="escOut">5%</output></div>
+          <input type="range" id="escalation" min="0" max="10" step="1" value="5">
+        </div>
+        <div style="padding: 16px; border-radius: 12px; background: rgba(45,212,160,0.08); border: 1px solid rgba(45,212,160,0.25); font-size: 0.85rem; color: var(--text-dim);">
+          💡 Recommended system: <b style="color: var(--green);" id="sysReco">3.0 kW</b><br>
+          <span id="subsidyNote">PM Surya Ghar subsidy applied: <b style="color: var(--green);">₹78,000</b></span>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div>
+        <div class="result-cards reveal visible">
+          <div class="result-card"><div class="rv amber" id="rPayback">3.6 yrs</div><div class="rl">Payback Period</div></div>
+          <div class="result-card"><div class="rv green" id="rReturn">24%</div><div class="rl">Effective Annual Return</div></div>
+          <div class="result-card"><div class="rv cyan" id="rSavings">₹11.4 L</div><div class="rl">25-Year Net Savings</div></div>
+        </div>
+        <div class="chart-card reveal visible">
+          <h3 style="margin-bottom: 6px;">Cumulative Cash Flow — 25 Years</h3>
+          <p style="color: var(--text-dim); font-size: 0.85rem; margin-bottom: 16px;">Where the line crosses zero, your system has paid for itself.</p>
+          <canvas id="roiChart" width="820" height="380"></canvas>
+        </div>
+        <div class="card breakdown reveal visible">
+          <h3 style="margin-bottom: 10px;">📋 Cost Breakdown</h3>
+          <div class="bd-row"><span>System size</span><span id="bSize">3.0 kW</span></div>
+          <div class="bd-row"><span>Gross system cost</span><span id="bGross">₹1,85,000</span></div>
+          <div class="bd-row"><span>Govt. subsidy</span><span id="bSubsidy" style="color: var(--green);">– ₹78,000</span></div>
+          <div class="bd-row"><span>Net investment</span><span id="bNet">₹1,07,000</span></div>
+          <div class="bd-row"><span>Year-1 generation</span><span id="bGen">4,380 units</span></div>
+          <div class="bd-row"><span>Year-1 savings</span><span id="bSave1">₹35,040</span></div>
+          <div class="bd-row total"><span>25-year net savings</span><span id="bTotal">₹11,40,000</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Standard ROI table ============ -->
+<section style="background: rgba(255,255,255,0.015); border-block: 1px solid var(--card-border);">
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag">Quick Reference</span>
+      <h2 class="section-title">Typical ROI by <span class="grad">System Size</span></h2>
+      <p class="section-sub">Residential systems, ₹8/unit tariff, 4 units/kW/day, subsidy applied. Actuals vary by site.</p>
+    </div>
+    <div class="card reveal" style="padding: 10px 20px; margin-top: 40px; overflow-x: auto;">
+      <table class="spec-table">
+        <tr><th>System</th><th>Net Cost (after subsidy)</th><th>Monthly Savings</th><th>Payback</th><th>25-yr Savings</th><th>Effective Return</th></tr>
+        <tr><td>2 kW</td><td>₹72,000</td><td>~₹1,950</td><td>~3.1 yrs</td><td>~₹7.6 L</td><td>~27% p.a.</td></tr>
+        <tr><td>3 kW</td><td>₹1,07,000</td><td>~₹2,920</td><td>~3.6 yrs</td><td>~₹11.4 L</td><td>~24% p.a.</td></tr>
+        <tr><td>5 kW</td><td>₹2,17,000</td><td>~₹4,870</td><td>~4.2 yrs</td><td>~₹18.9 L</td><td>~21% p.a.</td></tr>
+        <tr><td>10 kW</td><td>₹4,72,000*</td><td>~₹9,730</td><td>~4.6 yrs</td><td>~₹37.5 L</td><td>~19% p.a.</td></tr>
+        <tr><td>25 kW (commercial)</td><td>₹12,50,000*</td><td>~₹24,300</td><td>~4.7 yrs</td><td>~₹93 L</td><td>~19% p.a. + depreciation benefits</td></tr>
+      </table>
+    </div>
+    <div class="grid-3" style="margin-top: 40px;">
+      <div class="card reveal"><div class="card-icon">🏦</div><h3>Compare: Fixed Deposit</h3><p>Bank FDs return ~7% p.a. and are taxed. Solar returns 19–27% p.a., tax-free — your roof beats the bank nearly 3×.</p></div>
+      <div class="card reveal reveal-d1"><div class="card-icon">📈</div><h3>Tariffs Only Go Up</h3><p>Indian grid tariffs have risen ~5% annually for a decade. Every hike makes your solar savings bigger, not smaller.</p></div>
+      <div class="card reveal reveal-d2"><div class="card-icon">🏠</div><h3>Property Value</h3><p>Homes with owned solar systems command higher resale value and rent — buyers pay for a ₹250 electricity bill.</p></div>
+    </div>
+    <p class="center" style="color: var(--text-dim); font-size: 0.82rem; margin-top: 30px;">*Subsidy capped at ₹78,000 (residential, up to 3 kW+). Commercial systems claim accelerated depreciation instead. Figures are estimates for guidance only, not financial advice — request a site-specific proposal for exact numbers.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2>Like What the Numbers Say?</h2>
+      <p>Get an exact, site-surveyed proposal with guaranteed generation figures.</p>
+      <a href="contact.html" class="btn btn-solar">Get My Exact Proposal</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+      <span>© 2026 SuryaVolt Energy Pvt. Ltd.</span>
+      <span><a href="index.html" style="color: var(--amber);">Home</a> · <a href="products.html" style="color: var(--amber);">Products</a> · <a href="contact.html" style="color: var(--amber);">Contact</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const fmtINR = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  const fmtL = n => n >= 100000 ? '₹' + (n / 100000).toFixed(1) + ' L' : fmtINR(n);
+
+  let mode = 'res'; // res | com
+  const COST_PER_KW = { res: 62000, com: 50000 };
+
+  function subsidy(kw) {
+    if (mode !== 'res') return 0;
+    // PM Surya Ghar: ₹30,000/kW up to 2 kW, ₹18,000 for 3rd kW, capped ₹78,000
+    if (kw <= 2) return kw * 30000;
+    return Math.min(78000, 60000 + (Math.min(kw, 3) - 2) * 18000);
+  }
+
+  function calc() {
+    const bill = +$('bill').value;
+    const tariff = +$('tariff').value;
+    const sun = +$('sunHours').value;
+    const esc = +$('escalation').value / 100;
+
+    $('billOut').textContent = fmtINR(bill);
+    $('tariffOut').textContent = '₹' + tariff.toFixed(1);
+    $('sunOut').textContent = sun.toFixed(1);
+    $('escOut').textContent = Math.round(esc * 100) + '%';
+
+    // consumption & recommended size
+    const unitsPerMonth = bill / tariff;
+    let kw = Math.max(1, Math.ceil((unitsPerMonth / 30) / sun * 2) / 2); // round to 0.5
+    kw = Math.min(kw, mode === 'res' ? 10 : 100);
+
+    const gross = kw * COST_PER_KW[mode];
+    const sub = subsidy(kw);
+    const net = gross - sub;
+    const gen1 = kw * sun * 365;                       // year-1 units
+    const usable = Math.min(gen1, unitsPerMonth * 12); // capped by consumption (net metering approx.)
+
+    // 25-year cash flow with degradation 0.5%/yr, tariff escalation, O&M ₹1,000/kW/yr after yr 5
+    let cum = -net, cumArr = [cum], totalSave = 0;
+    for (let y = 1; y <= 25; y++) {
+      const deg = Math.pow(0.995, y - 1);
+      const tr = tariff * Math.pow(1 + esc, y - 1);
+      const save = usable * deg * tr - (y > 5 ? kw * 1000 : 0);
+      totalSave += save;
+      cum += save;
+      cumArr.push(cum);
+    }
+    // payback: first crossing of 0
+    let payback = 25;
+    for (let y = 1; y < cumArr.length; y++) {
+      if (cumArr[y] >= 0) {
+        const prev = cumArr[y - 1];
+        payback = (y - 1) + (0 - prev) / (cumArr[y] - prev);
+        break;
+      }
+    }
+    const save1 = usable * tariff;
+    const effReturn = (save1 / net) * 100;
+
+    // outputs
+    $('sysReco').textContent = kw.toFixed(1) + ' kW';
+    $('subsidyNote').innerHTML = mode === 'res'
+      ? 'PM Surya Ghar subsidy applied: <b style="color: var(--green);">' + fmtINR(sub) + '</b>'
+      : 'Commercial: claim <b style="color: var(--green);">40% accelerated depreciation</b> instead of subsidy';
+    $('rPayback').textContent = payback.toFixed(1) + ' yrs';
+    $('rReturn').textContent = Math.round(effReturn) + '%';
+    $('rSavings').textContent = fmtL(cumArr[25]); // net cumulative savings
+    $('bSize').textContent = kw.toFixed(1) + ' kW';
+    $('bGross').textContent = fmtINR(gross);
+    $('bSubsidy').textContent = '– ' + fmtINR(sub);
+    $('bNet').textContent = fmtINR(net);
+    $('bGen').textContent = Math.round(gen1).toLocaleString('en-IN') + ' units';
+    $('bSave1').textContent = fmtINR(save1);
+    $('bTotal').textContent = fmtL(cumArr[25]);
+
+    drawChart(cumArr, payback);
+  }
+
+  /* ---------- custom canvas chart ---------- */
+  const cv = $('roiChart'), ctx = cv.getContext('2d');
+  function drawChart(data, payback) {
+    const W = cv.width, H = cv.height;
+    const padL = 70, padR = 20, padT = 20, padB = 40;
+    ctx.clearRect(0, 0, W, H);
+
+    const min = Math.min(...data), max = Math.max(...data);
+    const range = max - min || 1;
+    const X = i => padL + (i / 25) * (W - padL - padR);
+    const Y = v => padT + (1 - (v - min) / range) * (H - padT - padB);
+
+    // gridlines
+    ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    ctx.font = '12px Inter, sans-serif';
+    ctx.lineWidth = 1;
+    const steps = 5;
+    for (let s = 0; s <= steps; s++) {
+      const v = min + (range * s) / steps;
+      const y = Y(v);
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+      ctx.textAlign = 'right';
+      ctx.fillText((v >= 0 ? '' : '-') + '₹' + Math.abs(v / 100000).toFixed(1) + 'L', padL - 8, y + 4);
+    }
+    // x labels
+    ctx.textAlign = 'center';
+    for (let yr = 0; yr <= 25; yr += 5) ctx.fillText('Yr ' + yr, X(yr), H - 14);
+
+    // zero line
+    if (min < 0 && max > 0) {
+      const y0 = Y(0);
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.moveTo(padL, y0); ctx.lineTo(W - padR, y0); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // area fill
+    const grad = ctx.createLinearGradient(0, padT, 0, H - padB);
+    grad.addColorStop(0, 'rgba(45,212,160,0.35)');
+    grad.addColorStop(1, 'rgba(45,212,160,0.02)');
+    ctx.beginPath();
+    ctx.moveTo(X(0), Y(data[0]));
+    for (let i = 1; i < data.length; i++) ctx.lineTo(X(i), Y(data[i]));
+    ctx.lineTo(X(25), Y(min)); ctx.lineTo(X(0), Y(min)); ctx.closePath();
+    ctx.fillStyle = grad; ctx.fill();
+
+    // line (red below zero, green above)
+    for (let i = 1; i < data.length; i++) {
+      ctx.strokeStyle = data[i] < 0 ? '#ff5e3a' : '#2dd4a0';
+      ctx.lineWidth = 3; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(X(i - 1), Y(data[i - 1]));
+      ctx.lineTo(X(i), Y(data[i]));
+      ctx.stroke();
+    }
+
+    // payback marker
+    if (payback < 25) {
+      const px = X(payback), py = Y(0);
+      ctx.fillStyle = '#ffb703';
+      ctx.shadowColor = '#ffb703'; ctx.shadowBlur = 14;
+      ctx.beginPath(); ctx.arc(px, py, 7, 0, 7); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#ffd97a';
+      ctx.font = '700 13px "Space Grotesk", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Break-even: ' + payback.toFixed(1) + ' yrs', px, py - 16);
+    }
+  }
+
+  // events
+  ['bill', 'tariff', 'sunHours', 'escalation'].forEach(id => $(id).addEventListener('input', calc));
+  $('btnRes').addEventListener('click', () => { mode = 'res'; $('btnRes').classList.add('active'); $('btnCom').classList.remove('active'); calc(); });
+  $('btnCom').addEventListener('click', () => { mode = 'com'; $('btnCom').classList.add('active'); $('btnRes').classList.remove('active'); calc(); });
+  calc();
+})();
+</script>
+</body>
+</html>

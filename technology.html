@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar Technology — SuryaVolt Energy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tech-hero-canvas { height: 340px; border-radius: 22px; overflow: hidden; border: 1px solid var(--card-border); background: linear-gradient(180deg, #0b1220, #070c16); margin-top: 40px; }
+  #cell3d { width: 100%; height: 100%; cursor: grab; }
+  .tech-row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 40px 0; }
+  .tech-row:nth-child(even) .tech-visual { order: -1; }
+  .tech-visual { border-radius: 20px; border: 1px solid var(--card-border); background: var(--card); padding: 30px; min-height: 260px; display: grid; place-items: center; }
+  .eff-bars { width: 100%; }
+  .eff-bar { margin-bottom: 18px; }
+  .eff-bar .lbl { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 6px; }
+  .eff-bar .lbl b { color: var(--amber); }
+  .eff-track { height: 12px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+  .eff-fill { height: 100%; border-radius: 999px; background: var(--grad-solar); width: 0; transition: width 1.4s cubic-bezier(0.22,1,0.36,1); }
+  .eff-fill.e { background: var(--grad-energy); }
+  .layer-stack { width: 240px; perspective: 700px; }
+  .layer { height: 26px; border-radius: 6px; margin-bottom: 10px; transform: rotateX(55deg) rotateZ(-32deg); font-size: 0.7rem; display: grid; place-items: center; font-family: var(--font-head); letter-spacing: 1px; color: #06121f; font-weight: 700; box-shadow: -14px 14px 24px rgba(0,0,0,0.4); transition: transform 0.4s; }
+  .layer:hover { transform: rotateX(55deg) rotateZ(-32deg) translateZ(18px); }
+  .compare-wrap { overflow-x: auto; margin-top: 40px; }
+  @media (max-width: 900px) { .tech-row { grid-template-columns: 1fr; } .tech-row:nth-child(even) .tech-visual { order: 0; } }
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+<div class="grid-overlay"></div>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><span class="sun-mark">☀</span>Surya<em>Volt</em></a>
+    <button class="hamburger" aria-label="Menu">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="installation.html">Installation</a></li>
+      <li><a href="technology.html" class="active">Technology</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="roi.html">ROI Calculator</a></li>
+      <li><a href="contact.html" class="nav-cta">Get Free Quote</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <span class="section-tag">Under the Glass</span>
+    <h1>The <span style="background: var(--grad-solar); -webkit-background-clip: text; background-clip: text; color: transparent;">Technology</span> That Powers Your Roof</h1>
+    <p>From cell chemistry to inverter intelligence — explore the engineering choices behind every SuryaVolt system. Drag the 3D cell below to look inside.</p>
+    <div class="tech-hero-canvas reveal visible"><div id="cell3d"></div></div>
+  </div>
+</header>
+
+<!-- ============ Panel technologies ============ -->
+<section>
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag">Module Technologies</span>
+      <h2 class="section-title">Choose Your <span class="grad">Cell Chemistry</span></h2>
+    </div>
+
+    <div class="tech-row">
+      <div class="reveal">
+        <span class="badge badge-amber">MOST POPULAR</span>
+        <h3 style="font-size: 1.6rem; margin: 14px 0;">Mono PERC Half-Cut</h3>
+        <p style="color: var(--text-dim);">Passivated Emitter Rear Cell technology with half-cut cells reduces resistive losses and shading impact. The workhorse of Indian rooftops — excellent efficiency-to-price ratio, strong low-light performance in monsoon months, and proven 25-year durability.</p>
+        <ul style="list-style: none; margin-top: 16px; color: var(--text-dim); font-size: 0.93rem;">
+          <li style="margin-bottom: 8px;">✅ 20.5–21.5% module efficiency</li>
+          <li style="margin-bottom: 8px;">✅ Better shade tolerance via half-cut design</li>
+          <li>✅ Best ₹/watt value for homes</li>
+        </ul>
+      </div>
+      <div class="tech-visual reveal reveal-d1">
+        <div class="eff-bars">
+          <div class="eff-bar"><div class="lbl"><span>Module efficiency</span><b>21.2%</b></div><div class="eff-track"><div class="eff-fill" data-w="76%"></div></div></div>
+          <div class="eff-bar"><div class="lbl"><span>Low-light yield</span><b>High</b></div><div class="eff-track"><div class="eff-fill" data-w="80%"></div></div></div>
+          <div class="eff-bar"><div class="lbl"><span>Value for money</span><b>Excellent</b></div><div class="eff-track"><div class="eff-fill" data-w="95%"></div></div></div>
+          <div class="eff-bar"><div class="lbl"><span>Degradation (yr 1)</span><b>≤2%</b></div><div class="eff-track"><div class="eff-fill e" data-w="60%"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tech-row">
+      <div class="reveal">
+        <span class="badge badge-cyan">PREMIUM</span>
+        <h3 style="font-size: 1.6rem; margin: 14px 0;">N-Type TOPCon</h3>
+        <p style="color: var(--text-dim);">Tunnel Oxide Passivated Contact cells push efficiency past 22.5% with a lower temperature coefficient — critical for hot Indian summers where panel temperatures cross 65°C. Lower first-year degradation means more energy over the system's life.</p>
+        <ul style="list-style: none; margin-top: 16px; color: var(--text-dim); font-size: 0.93rem;">
+          <li style="margin-bottom: 8px;">✅ 22.5–23.2% module efficiency</li>
+          <li style="margin-bottom: 8px;">✅ –0.30%/°C temp coefficient (vs –0.35% PERC)</li>
+          <li>✅ ≤1% first-year degradation</li>
+        </ul>
+      </div>
+      <div class="tech-visual reveal reveal-d1">
+        <div class="eff-bars">
+          <div class="eff-bar"><div class="lbl"><span>Module efficiency</span><b>23.0%</b></div><div class="eff-track"><div class="eff-fill" data-w="88%"></div></div></div>
+          <div class="eff-bar"><div class="lbl"><span>Hot-climate performance</span><b>Superior</b></div><div class="eff-track"><div class="eff-fill" data-w="92%"></div></div></div>
+          <div class="eff-bar"><div class="lbl"><span>Lifetime yield</span><b>+6–8%</b></div><div class="eff-track"><div class="eff-fill" data-w="90%"></div></div></div>
+          <div class="eff-bar"><div class="lbl"><span>Degradation (yr 1)</span><b>≤1%</b></div><div class="eff-track"><div class="eff-fill e" data-w="35%"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tech-row">
+      <div class="reveal">
+        <span class="badge badge-green">MAX YIELD</span>
+        <h3 style="font-size: 1.6rem; margin: 14px 0;">Bifacial Glass-Glass</h3>
+        <p style="color: var(--text-dim);">Double-glass bifacial modules capture reflected light on the rear face, adding 5–15% extra generation on elevated structures and light-coloured rooftops. The glass-glass build carries a 30-year warranty and shrugs off humidity and ammonia — ideal for coastal and industrial sites.</p>
+        <ul style="list-style: none; margin-top: 16px; color: var(--text-dim); font-size: 0.93rem;">
+          <li style="margin-bottom: 8px;">✅ Up to +15% rear-side gain</li>
+          <li style="margin-bottom: 8px;">✅ 30-year performance warranty</li>
+          <li>✅ Best for elevated & RCC roof structures</li>
+        </ul>
+      </div>
+      <div class="tech-visual reveal reveal-d1">
+        <div class="layer-stack">
+          <div class="layer" style="background: linear-gradient(90deg, #bfe3ff, #8fd0ff);">FRONT GLASS 2.0 mm</div>
+          <div class="layer" style="background: linear-gradient(90deg, #ffd97a, #ffb703);">ENCAPSULANT (POE)</div>
+          <div class="layer" style="background: linear-gradient(90deg, #2a5bd7, #16337e); color: #cfe0ff;">N-TYPE BIFACIAL CELLS</div>
+          <div class="layer" style="background: linear-gradient(90deg, #ffd97a, #ffb703);">ENCAPSULANT (POE)</div>
+          <div class="layer" style="background: linear-gradient(90deg, #bfe3ff, #8fd0ff);">REAR GLASS 2.0 mm</div>
+          <div class="layer" style="background: linear-gradient(90deg, #a7b4c8, #77879f);">ANODISED AL FRAME</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Inverters & BOS ============ -->
+<section style="background: rgba(255,255,255,0.015); border-block: 1px solid var(--card-border);">
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag">Beyond the Panel</span>
+      <h2 class="section-title">Inverters, Storage & <span class="grad-e">Smart Monitoring</span></h2>
+    </div>
+    <div class="grid-3" style="margin-top: 50px;">
+      <div class="card tilt reveal"><div class="tilt-inner"><div class="card-icon">🔄</div><h3>String Inverters</h3><p>97.6%+ peak efficiency with dual MPPT tracking. Wide 90–560 V operating window keeps generation alive even in early mornings and monsoon overcast. IP65-rated for outdoor walls.</p></div></div>
+      <div class="card tilt reveal reveal-d1"><div class="tilt-inner"><div class="card-icon">🧩</div><h3>Microinverters & Optimisers</h3><p>Per-panel MPPT eliminates the "weakest panel" problem on shaded or multi-direction roofs. Panel-level monitoring pinpoints faults instantly and boosts yield up to 12% on complex roofs.</p></div></div>
+      <div class="card tilt reveal reveal-d2"><div class="tilt-inner"><div class="card-icon">🔋</div><h3>Lithium Battery Storage</h3><p>LiFePO₄ batteries with 6,000+ cycle life store surplus solar for evenings and power cuts. Seamless 10 ms switchover keeps Wi-Fi, fans and lights running when the grid drops.</p></div></div>
+      <div class="card tilt reveal"><div class="tilt-inner"><div class="card-icon">📡</div><h3>IoT Monitoring</h3><p>Wi-Fi/4G data loggers stream generation to your phone. AI-based alerts detect soiling, string faults and inverter anomalies — often before any visible drop in output.</p></div></div>
+      <div class="card tilt reveal reveal-d1"><div class="tilt-inner"><div class="card-icon">🛡</div><h3>Safety Systems</h3><p>Type-II surge protection on both DC and AC sides, arc-fault detection, rapid shutdown compliance and triple earthing with lightning arrestors as standard on every install.</p></div></div>
+      <div class="card tilt reveal reveal-d2"><div class="tilt-inner"><div class="card-icon">🏗</div><h3>Mounting Structures</h3><p>Hot-dip galvanised (80-micron) or anodised aluminium rails engineered per IS 875 wind-load norms. Chemical anchoring and EPDM waterproofing protect your roof slab.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Photo strip ============ -->
+<section style="padding-bottom: 0;">
+  <div class="container">
+    <div class="grid-3">
+      <div class="reveal" style="border-radius: 18px; overflow: hidden; border: 1px solid var(--card-border); height: 240px;"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=70" alt="Solar panel field" loading="lazy" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none'"></div>
+      <div class="reveal reveal-d1" style="border-radius: 18px; overflow: hidden; border: 1px solid var(--card-border); height: 240px;"><img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=800&q=70" alt="Solar cells close-up in sunlight" loading="lazy" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none'"></div>
+      <div class="reveal reveal-d2" style="border-radius: 18px; overflow: hidden; border: 1px solid var(--card-border); height: 240px;"><img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=70" alt="Rooftop solar array" loading="lazy" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.display='none'"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Comparison table ============ -->
+<section>
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag">Side by Side</span>
+      <h2 class="section-title">Technology <span class="grad">Comparison</span></h2>
+    </div>
+    <div class="card compare-wrap reveal" style="padding: 10px 20px;">
+      <table class="spec-table">
+        <tr><th>Parameter</th><th>Poly (legacy)</th><th>Mono PERC</th><th>TOPCon</th><th>Bifacial G-G</th></tr>
+        <tr><td>Module efficiency</td><td>16–17%</td><td>20.5–21.5%</td><td>22.5–23.2%</td><td>22.0–23.0%+gain</td></tr>
+        <tr><td>Temp. coefficient</td><td>–0.40%/°C</td><td>–0.35%/°C</td><td>–0.30%/°C</td><td>–0.30%/°C</td></tr>
+        <tr><td>First-year degradation</td><td>~3%</td><td>~2%</td><td>~1%</td><td>~1%</td></tr>
+        <tr><td>Annual degradation</td><td>0.7%</td><td>0.55%</td><td>0.40%</td><td>0.40%</td></tr>
+        <tr><td>Warranty</td><td>25 yr</td><td>25 yr</td><td>25–30 yr</td><td>30 yr</td></tr>
+        <tr><td>Roof area per kW</td><td>~9 m²</td><td>~7 m²</td><td>~6.3 m²</td><td>~6.5 m²</td></tr>
+        <tr><td>Best for</td><td>—phased out—</td><td>Homes, value</td><td>Hot climates, limited roofs</td><td>Elevated/commercial</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2>Not Sure Which Technology Fits Your Roof?</h2>
+      <p>Our engineers will recommend the right stack after a free shading and load analysis.</p>
+      <a href="contact.html" class="btn btn-solar">Talk to an Engineer</a>
+      <a href="products.html" class="btn btn-ghost" style="margin-left: 12px;">Browse Products</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+      <span>© 2026 SuryaVolt Energy Pvt. Ltd.</span>
+      <span><a href="index.html" style="color: var(--amber);">Home</a> · <a href="products.html" style="color: var(--amber);">Products</a> · <a href="roi.html" style="color: var(--amber);">ROI</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="main.js"></script>
+<script>
+/* ---------- efficiency bars animate on reveal ---------- */
+(function () {
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.eff-fill').forEach(f => f.style.width = f.dataset.w);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.eff-bars').forEach(el => io.observe(el));
+})();
+
+/* ---------- 3D exploded solar cell ---------- */
+(function () {
+  const mount = document.getElementById('cell3d');
+  if (!mount || typeof THREE === 'undefined') return;
+
+  const scene = new THREE.Scene();
+  const W = () => mount.clientWidth, H = () => mount.clientHeight;
+  const camera = new THREE.PerspectiveCamera(40, W() / H(), 0.1, 100);
+  camera.position.set(0, 3.2, 8.5);
+  camera.lookAt(0, 0, 0);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setSize(W(), H());
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  mount.appendChild(renderer.domElement);
+
+  scene.add(new THREE.AmbientLight(0x99aacc, 0.7));
+  const key = new THREE.DirectionalLight(0xffd27a, 1.1);
+  key.position.set(4, 6, 5);
+  scene.add(key);
+  const fill = new THREE.DirectionalLight(0x2ec4ff, 0.5);
+  fill.position.set(-5, 2, -4);
+  scene.add(fill);
+
+  const root = new THREE.Group();
+  scene.add(root);
+
+  // Exploded layer stack of a module
+  const layers = [
+    { c: 0xbfe3ff, h: 0.07, op: 0.45, label: 'glass' },
+    { c: 0xffcf5a, h: 0.05, op: 0.85, label: 'eva' },
+    { c: 0x1b3f8f, h: 0.1, op: 1.0, label: 'cells' },
+    { c: 0xffcf5a, h: 0.05, op: 0.85, label: 'eva' },
+    { c: 0xdde5f0, h: 0.06, op: 1.0, label: 'backsheet' }
+  ];
+  const meshes = [];
+  layers.forEach((L, i) => {
+    const m = new THREE.Mesh(
+      new THREE.BoxGeometry(4.6, L.h, 3.0),
+      new THREE.MeshPhysicalMaterial({ color: L.c, transparent: L.op < 1, opacity: L.op, roughness: 0.25, metalness: L.label === 'cells' ? 0.6 : 0.1, clearcoat: L.label === 'glass' ? 1 : 0 })
+    );
+    m.userData.baseY = 0;
+    m.userData.explodedY = (2 - i) * 0.85;
+    root.add(m);
+    meshes.push(m);
+    if (L.label === 'cells') {
+      // busbar lines
+      const lineMat = new THREE.MeshBasicMaterial({ color: 0x9fc4ff });
+      for (let k = 0; k < 5; k++) {
+        const bus = new THREE.Mesh(new THREE.BoxGeometry(0.03, L.h + 0.02, 3.0), lineMat);
+        bus.position.x = -1.85 + k * 0.92;
+        m.add(bus);
+      }
+      for (let k = 0; k < 3; k++) {
+        const bus = new THREE.Mesh(new THREE.BoxGeometry(4.6, L.h + 0.02, 0.03), lineMat);
+        bus.position.z = -1.0 + k * 1.0;
+        m.add(bus);
+      }
+    }
+  });
+
+  // frame
+  const frameMat = new THREE.MeshStandardMaterial({ color: 0x8f9bb0, metalness: 0.85, roughness: 0.3 });
+  const frame = new THREE.Group();
+  const fx = 4.85, fz = 3.25, th = 0.16;
+  [[0, 0, fz / 2 - th / 2, fx, th], [0, 0, -fz / 2 + th / 2, fx, th], [fx / 2 - th / 2, 0, 0, th, fz], [-fx / 2 + th / 2, 0, 0, th, fz]].forEach(([x, y, z, w, d]) => {
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(w, 0.3, d), frameMat);
+    bar.position.set(x, y, z);
+    frame.add(bar);
+  });
+  frame.userData = { baseY: 0, explodedY: -2.4 };
+  root.add(frame);
+  meshes.push(frame);
+
+  root.rotation.x = 0.35;
+
+  // interaction: drag rotates; auto explode cycle
+  let targetRotY = -0.4, dragging = false, lastX = 0;
+  const el = renderer.domElement;
+  el.addEventListener('mousedown', e => { dragging = true; lastX = e.clientX; });
+  window.addEventListener('mousemove', e => { if (dragging) { targetRotY += (e.clientX - lastX) * 0.007; lastX = e.clientX; } });
+  window.addEventListener('mouseup', () => dragging = false);
+  el.addEventListener('touchstart', e => { dragging = true; lastX = e.touches[0].clientX; }, { passive: true });
+  el.addEventListener('touchmove', e => { if (dragging) { targetRotY += (e.touches[0].clientX - lastX) * 0.007; lastX = e.touches[0].clientX; } }, { passive: true });
+  el.addEventListener('touchend', () => dragging = false);
+
+  window.addEventListener('resize', () => {
+    camera.aspect = W() / H();
+    camera.updateProjectionMatrix();
+    renderer.setSize(W(), H());
+  });
+
+  const clock = new THREE.Clock();
+  (function animate() {
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+    if (!dragging) targetRotY += 0.003;
+    root.rotation.y += (targetRotY - root.rotation.y) * 0.08;
+    // breathe explode: 0..1
+    const ex = (Math.sin(t * 0.6) + 1) / 2;
+    meshes.forEach(m => {
+      const d = m.userData;
+      m.position.y = d.baseY + (d.explodedY - d.baseY) * ex;
+    });
+    renderer.render(scene, camera);
+  })();
+})();
+</script>
+</body>
+</html>

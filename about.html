@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — SuryaVolt Energy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .story-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+  .story-img { border-radius: 20px; overflow: hidden; border: 1px solid var(--card-border); height: 380px; }
+  .story-img img { width: 100%; height: 100%; object-fit: cover; }
+  .team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 50px; max-width: 900px; margin-inline: auto; }
+  .team-card { text-align: center; padding: 40px 30px; position: relative; overflow: hidden; }
+  .team-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--grad-solar); }
+  .avatar {
+    width: 110px; height: 110px; border-radius: 50%; margin: 0 auto 20px;
+    display: grid; place-items: center; font-family: var(--font-head); font-size: 2.2rem; font-weight: 700;
+    background: var(--grad-solar); color: #1a1000;
+    box-shadow: 0 0 40px rgba(255,183,3,0.35);
+  }
+  .avatar.cy { background: var(--grad-energy); color: #03131a; box-shadow: 0 0 40px rgba(46,196,255,0.3); }
+  .team-card h3 { font-size: 1.4rem; margin-bottom: 4px; }
+  .team-role { color: var(--amber); font-family: var(--font-head); font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+  .team-role.cy { color: var(--cyan); }
+  .team-card p { color: var(--text-dim); font-size: 0.93rem; }
+  .team-tags { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+  .vision-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 50px; }
+  .journey { position: relative; max-width: 760px; margin: 50px auto 0; padding-left: 34px; }
+  .journey::before { content: ''; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--amber), var(--cyan)); border-radius: 2px; }
+  .j-item { position: relative; padding-bottom: 34px; }
+  .j-item::before { content: ''; position: absolute; left: -32px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 14px rgba(255,183,3,0.7); }
+  .j-item .yr { font-family: var(--font-head); color: var(--amber); font-weight: 700; font-size: 0.95rem; }
+  .j-item h3 { font-size: 1.15rem; margin: 4px 0 6px; }
+  .j-item p { color: var(--text-dim); font-size: 0.93rem; }
+  @media (max-width: 900px) { .story-grid { grid-template-columns: 1fr; } .team-grid { grid-template-columns: 1fr; } .vision-grid { grid-template-columns: 1fr; } .story-img { height: 260px; } }
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+<div class="grid-overlay"></div>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><span class="sun-mark">☀</span>Surya<em>Volt</em></a>
+    <button class="hamburger" aria-label="Menu">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="installation.html">Installation</a></li>
+      <li><a href="technology.html">Technology</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="roi.html">ROI Calculator</a></li>
+      <li><a href="contact.html" class="nav-cta">Get Free Quote</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <span class="section-tag">Our Story</span>
+    <h1>The People Behind <span style="background: var(--grad-solar); -webkit-background-clip: text; background-clip: text; color: transparent;">SuryaVolt</span></h1>
+    <p>A company built on a simple belief: every Indian rooftop is an untapped power plant — and honest engineering can unlock it.</p>
+  </div>
+</header>
+
+<!-- ============ Story ============ -->
+<section style="padding-top: 10px;">
+  <div class="container">
+    <div class="story-grid">
+      <div class="reveal">
+        <span class="section-tag">Since 2016</span>
+        <h2 class="section-title">From One Rooftop in Pune to <span class="grad">38 MW Across India</span></h2>
+        <p style="color: var(--text-dim); margin-bottom: 16px;">SuryaVolt began in 2016 with a single 3 kW installation on a bungalow in Kothrud, Pune. What set that first project apart wasn't the hardware — it was the honesty: a savings projection the customer could verify, month after month, on their electricity bill.</p>
+        <p style="color: var(--text-dim); margin-bottom: 16px;">That obsession with honest numbers became our foundation. Today we're an MNRE-approved vendor with 4,500+ installations, 120+ engineers and installers, and 38 MW of capacity generating clean power across Maharashtra, Gujarat and Karnataka.</p>
+        <p style="color: var(--text-dim);">We still treat every rooftop like that first one — surveyed personally, designed precisely, and backed by support that outlasts your payback period.</p>
+      </div>
+      <div class="story-img reveal reveal-d1">
+        <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1000&q=70" alt="SuryaVolt rooftop solar installation" loading="lazy" onerror="this.parentElement.style.display='none'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Leadership ============ -->
+<section style="background: rgba(255,255,255,0.015); border-block: 1px solid var(--card-border);">
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag">Leadership</span>
+      <h2 class="section-title">Meet the <span class="grad">Team</span></h2>
+      <p class="section-sub">Engineering-first leadership with a decade of solar experience.</p>
+    </div>
+    <div class="team-grid">
+      <div class="card team-card tilt reveal">
+        <div class="avatar">SG</div>
+        <h3>Sanket Ghadi</h3>
+        <div class="team-role">Founder & CEO</div>
+        <p>Sanket founded SuryaVolt in 2016 after seeing how mistrust — inflated savings claims and disappearing installers — was holding back India's rooftop revolution. He has personally overseen the company's growth from a single crew in Pune to 120+ people across three states, while keeping SuryaVolt's founding rule intact: never promise a number you can't show on a customer's bill. He leads strategy, partnerships and the company's expansion into agri-solar.</p>
+        <div class="team-tags">
+          <span class="badge badge-amber">Strategy</span>
+          <span class="badge badge-amber">Operations</span>
+          <span class="badge badge-amber">10+ yrs Solar</span>
+        </div>
+      </div>
+      <div class="card team-card tilt reveal reveal-d1">
+        <div class="avatar cy">PS</div>
+        <h3>Prathamesh Shigwan</h3>
+        <div class="team-role cy">Technical Advisor</div>
+        <p>Prathamesh is the engineering conscience of SuryaVolt. As Technical Advisor he sets the company's design standards — from shading simulation methodology and structure wind-load calculations to the 47-point commissioning audit every system must pass. He evaluates new module and inverter technologies before they enter our catalog, and trains every installation crew on safety and quality protocols. If a SuryaVolt system generates what we promised, that's his signature on it.</p>
+        <div class="team-tags">
+          <span class="badge badge-cyan">System Design</span>
+          <span class="badge badge-cyan">Quality & Safety</span>
+          <span class="badge badge-cyan">Technology Vetting</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Mission / values ============ -->
+<section>
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag">What Drives Us</span>
+      <h2 class="section-title">Mission, Vision & <span class="grad-e">Values</span></h2>
+    </div>
+    <div class="vision-grid">
+      <div class="card reveal"><div class="card-icon">🎯</div><h3>Mission</h3><p>Make honest, high-quality solar accessible to every Indian home, farm and business — with numbers customers can verify and support that never disappears.</p></div>
+      <div class="card reveal reveal-d1"><div class="card-icon">🔭</div><h3>Vision</h3><p>100 MW of SuryaVolt-installed capacity by 2030, and a Maharashtra where a rooftop without solar is the exception, not the rule.</p></div>
+      <div class="card reveal reveal-d2"><div class="card-icon">⚖️</div><h3>Values</h3><p>Honest numbers over easy sales. Tier-1 hardware over cheap margins. Long-term service over quick handovers. Safety, always, without exception.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Journey ============ -->
+<section style="background: rgba(255,255,255,0.015); border-block: 1px solid var(--card-border);">
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag">Milestones</span>
+      <h2 class="section-title">Our <span class="grad">Journey</span></h2>
+    </div>
+    <div class="journey">
+      <div class="j-item reveal"><div class="yr">2016</div><h3>SuryaVolt is born</h3><p>Sanket Ghadi installs the first 3 kW system in Kothrud, Pune — and lands the next five customers from that one rooftop's word of mouth.</p></div>
+      <div class="j-item reveal"><div class="yr">2018</div><h3>MNRE approval & 100th install</h3><p>Approved-vendor status unlocks subsidy projects; the team grows to 15 engineers and installers.</p></div>
+      <div class="j-item reveal"><div class="yr">2020</div><h3>Commercial & industrial entry</h3><p>First 100 kW+ industrial rooftop in Chakan. The 47-point commissioning audit becomes company standard.</p></div>
+      <div class="j-item reveal"><div class="yr">2022</div><h3>1,500 installations · Gujarat expansion</h3><p>Operations open in Ahmedabad and Surat. Live monitoring app launches for every customer.</p></div>
+      <div class="j-item reveal"><div class="yr">2024</div><h3>PM Surya Ghar surge · Bengaluru</h3><p>Residential demand triples under the new subsidy; SuryaVolt crosses 3,000 installs and enters Karnataka.</p></div>
+      <div class="j-item reveal"><div class="yr">2026</div><h3>4,500+ installs · 38 MW · Agri-solar</h3><p>Farmhouse hybrid packages and PM-KUSUM pump solutions launch — taking SuryaVolt beyond the rooftop.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Stats + CTA ============ -->
+<section>
+  <div class="container">
+    <div class="grid-4" style="margin-bottom: 70px;">
+      <div class="card center reveal"><div class="stat-value"><span class="count" data-target="4500" data-suffix="+">0</span></div><div class="stat-label">Installations</div></div>
+      <div class="card center reveal reveal-d1"><div class="stat-value"><span class="count" data-target="120" data-suffix="+">0</span></div><div class="stat-label">Team Members</div></div>
+      <div class="card center reveal reveal-d2"><div class="stat-value"><span class="count" data-target="38" data-suffix=" MW">0</span></div><div class="stat-label">Capacity Deployed</div></div>
+      <div class="card center reveal reveal-d3"><div class="stat-value"><span class="count" data-target="52000" data-suffix=" t">0</span></div><div class="stat-label">CO₂ Offset Per Year</div></div>
+    </div>
+    <div class="cta-band reveal">
+      <h2>Work With a Team That Shows Its Numbers</h2>
+      <p>Get a free site survey and a savings projection you can hold us to.</p>
+      <a href="contact.html" class="btn btn-solar">Book Free Site Survey</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo" style="margin-bottom: 16px;"><span class="sun-mark">☀</span>Surya<em>Volt</em></a>
+        <p style="margin-top: 14px;">High-efficiency rooftop solar for Indian homes, farms and businesses.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="installation.html">Installation Process</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="roi.html">ROI Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+919800000000">+91 98000 00000</a></li>
+          <li><a href="mailto:hello@suryavolt.in">hello@suryavolt.in</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Office</h4>
+        <ul><li><p>Baner Road, Pune 411045,<br>Maharashtra, India</p></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SuryaVolt Energy Pvt. Ltd. All rights reserved.</span>
+      <span>MNRE Approved · ALMM Listed · ISO 9001:2015</span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
